@@ -970,7 +970,7 @@
       </div>
 
       <div class="print-footer-note">
-        * Lưu ý: Mỗi VĐV điền kinh đăng ký tối đa 02 nội dung. Các lớp nộp phiếu đăng ký trước 08h00 ngày 07/12/2026 tại Văn phòng Đoàn trường.
+- Lưu ý: Mỗi VĐV điền kinh đăng ký tối đa 02 nội dung. Các lớp nộp phiếu đăng ký trước 08h00 ngày 07/12/2026 tại Văn phòng Đoàn trường.
       </div>
 
       <div class="sign-grid">
@@ -1160,7 +1160,7 @@
     function removeDiacritics(str) {
       return (str || "")
         .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .replace(/đ/g, "d")
         .replace(/Đ/g, "D")
         .toLowerCase()
