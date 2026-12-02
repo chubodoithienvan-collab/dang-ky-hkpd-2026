@@ -32,6 +32,129 @@
       padding-bottom: 74px;
     }
 
+    /* Màn hình đăng nhập mật khẩu */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: linear-gradient(135deg, #0f2342 0%, #1b365d 55%, #2c5282 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 26px 22px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      border: 1px solid #e2e8f0;
+    }
+    .login-org {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--navy-light);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .login-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      text-align: center;
+      margin: 0 0 4px;
+    }
+    .login-sub {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin: 0 0 18px;
+    }
+    .login-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+    .login-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .login-input {
+      width: 100%;
+      padding: 11px 44px 11px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 15.5px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .login-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.16);
+    }
+    .toggle-pass-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px 6px;
+      color: var(--muted);
+    }
+    .login-error {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+    }
+    .login-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .login-btn:hover { background: var(--navy-light); }
+    .login-hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Banner khóa hạn nộp */
+    .lock-banner {
+      max-width: 960px;
+      margin: 12px auto 0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #fef2f2;
+      border: 1.5px solid #ef4444;
+      color: #991b1b;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: none;
+    }
+
     /* Thanh điều hướng & Tabs */
     .topbar {
       background: var(--navy);
@@ -102,12 +225,9 @@
     .btn-reset:hover { background: #d1d5db; }
     .btn-refresh { background: #f59e0b; color: #fff; }
     .btn-refresh:hover { background: #d97706; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
-    /* Thanh công cụ nổi cố định dưới đáy màn hình điện thoại */
-    .mobile-bottom-bar {
-      display: none;
-    }
+    .mobile-bottom-bar { display: none; }
     @media (max-width: 720px) {
       .topbar .actions#formActions { display: none !important; }
       .mobile-bottom-bar {
@@ -145,7 +265,6 @@
     .alert-box.ok { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid #86efac; display: block; }
     .alert-box.err { background: var(--err-bg); color: var(--err-fg); border: 1px solid #fca5a5; display: block; }
 
-    /* Trang A4 Phiếu Đăng Ký */
     .page {
       max-width: 960px;
       margin: 18px auto 30px;
@@ -155,7 +274,6 @@
       border: 1px solid #d1d5db;
     }
 
-    /* Quốc hiệu - Tiêu ngữ chuẩn văn bản Đoàn */
     .doc-header {
       display: grid;
       grid-template-columns: 1fr 1.1fr;
@@ -284,7 +402,6 @@
     td.c-dob { width: 108px; text-align: center; }
     td.c-note { width: 155px; }
 
-    /* Ô tìm kiếm gợi ý học sinh */
     .suggest-box { position: relative; width: 100%; }
     .hs-input {
       width: 100%;
@@ -344,9 +461,7 @@
       align-items: center;
       gap: 8px;
     }
-    .dropdown-item:hover, .dropdown-item.active {
-      background: #dbeafe;
-    }
+    .dropdown-item:hover, .dropdown-item.active { background: #dbeafe; }
     .dropdown-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
     .dropdown-empty {
       padding: 10px 12px;
@@ -361,7 +476,6 @@
       margin-top: 6px;
     }
 
-    /* Khối xác nhận GVCN & BCH Chi đoàn */
     .sign-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -396,9 +510,6 @@
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
     }
 
-    /* ===================================================================== */
-    /* TỐI ƯU HIỂN THỊ TRÊN ĐIỆN THOẠI (CHUYỂN BẢNG HẸP THÀNH THẺ RỘNG RÃI) */
-    /* ===================================================================== */
     @media screen and (max-width: 720px) {
       .page {
         padding: 14px 12px 24px;
@@ -415,11 +526,9 @@
       .class-bar { width: 100%; justify-content: space-between; }
       .class-bar select { flex: 1; min-width: 130px; font-size: 16px; }
 
-      /* Ẩn tiêu đề cột ngang của bảng trên màn hình điện thoại */
       table.form-tbl thead { display: none; }
       table.form-tbl, table.form-tbl tbody { display: block; width: 100%; }
 
-      /* Mỗi dòng VĐV biến thành 1 thẻ Card rộng rãi, dễ bấm bằng 1 ngón tay */
       table.form-tbl tr {
         display: grid;
         grid-template-columns: 1fr 96px;
@@ -443,14 +552,10 @@
         padding: 0 !important;
         text-align: left !important;
       }
-
       table.form-tbl td.c-stt,
       table.form-tbl td.c-mon,
-      table.form-tbl td.c-nd {
-        display: none !important;
-      }
+      table.form-tbl td.c-nd { display: none !important; }
 
-      /* Badge tiêu đề môn & nội dung thi ở đầu mỗi thẻ */
       table.form-tbl tr::before {
         content: attr(data-mobile-label);
         grid-area: header;
@@ -463,8 +568,6 @@
         border-radius: 6px;
         display: block;
       }
-
-      /* Ô Họ tên chiếm trọn 100% chiều rộng thẻ, chữ to 16px chống zoom tự động */
       table.form-tbl td.c-name { grid-area: name; }
       .hs-input {
         font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
@@ -480,8 +583,6 @@
         border-color: var(--navy) !important;
         box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.14);
       }
-
-      /* Ô Ngày sinh & Giới tính nằm gọn hàng thứ 2 bên dưới */
       table.form-tbl td.c-dob { grid-area: dob; }
       table.form-tbl td.c-gt { grid-area: gt; }
       table.form-tbl td.c-note { grid-area: note; }
@@ -516,7 +617,6 @@
       }
     }
 
-    /* TAB 2: THEO DÕI CÁC LỚP ĐĂNG KÝ */
     .monitor-wrap {
       max-width: 1000px;
       margin: 18px auto 48px;
@@ -596,14 +696,8 @@
       transform: translateY(-1px);
       box-shadow: 0 4px 10px rgba(0,0,0,0.08);
     }
-    .cls-tile.submitted {
-      background: #f0fdf4;
-      border-color: #86efac;
-    }
-    .cls-tile.late {
-      background: #fffbeb;
-      border-color: #fcd34d;
-    }
+    .cls-tile.submitted { background: #f0fdf4; border-color: #86efac; }
+    .cls-tile.late { background: #fffbeb; border-color: #fcd34d; }
     .cls-tile-top {
       display: flex;
       justify-content: space-between;
@@ -621,17 +715,8 @@
     .pill.ok { background: #dcfce7; color: #166534; }
     .pill.late { background: #fef3c7; color: #92400e; }
     .pill.no { background: #e2e8f0; color: #475569; }
-    .cls-tile-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-    .cls-tile-act {
-      margin-top: 7px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--navy-light);
-    }
+    .cls-tile-sub { font-size: 12px; color: var(--muted); margin-top: 5px; }
+    .cls-tile-act { margin-top: 7px; font-size: 11.5px; font-weight: 700; color: var(--navy-light); }
 
     table.reg-list-tbl {
       width: 100%;
@@ -650,7 +735,6 @@
 
     .hidden { display: none !important; }
 
-    /* CHẾ ĐỘ XUẤT PHIẾU IN CHUẨN A4 (LUÔN IN DẠNG BẢNG HÀNH CHÍNH KỂ CẢ KHI BẤM TỪ ĐIỆN THOẠI) */
     @page {
       size: A4 portrait;
       margin: 12mm 14mm 12mm 16mm;
@@ -663,7 +747,7 @@
         line-height: 1.25 !important;
         padding-bottom: 0 !important;
       }
-      .topbar, .mobile-bottom-bar, .alert-box, .rule-note, .live-summary-bar, .dropdown-list, .teacher-info-tag, .class-bar, #tabMonitor {
+      .login-overlay, .lock-banner, .topbar, .mobile-bottom-bar, .alert-box, .rule-note, .live-summary-bar, .dropdown-list, .teacher-info-tag, .class-bar, #tabMonitor {
         display: none !important;
       }
       #tabForm { display: block !important; }
@@ -707,7 +791,7 @@
         border: 1px solid #000 !important;
       }
       table.form-tbl td.c-stt { width: 42px !important; text-align: center !important; }
-      table.form-tbl td.c-mon {{ width: 105px !important; text-align: center !important; }}
+      table.form-tbl td.c-mon { width: 105px !important; text-align: center !important; }
       table.form-tbl td.c-nd { width: 175px !important; }
       table.form-tbl td.c-dob { width: 108px !important; text-align: center !important; }
       table.form-tbl td.c-gt { width: 84px !important; text-align: center !important; }
@@ -737,9 +821,190 @@
       .sign-title { font-size: 12pt !important; }
       .sign-sub { font-size: 11pt !important; margin-bottom: 38px !important; }
     }
+  
+    /* Màn hình đăng nhập mật khẩu */
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: linear-gradient(135deg, #0f2342 0%, #1b365d 55%, #2c5282 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 410px;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 26px 22px 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      border: 1px solid #e2e8f0;
+    }
+    .login-org {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--navy-light);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .login-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+      text-align: center;
+      margin: 0 0 4px;
+    }
+    .login-sub {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin: 0 0 18px;
+    }
+    .login-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+    .login-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .login-input {
+      width: 100%;
+      padding: 11px 44px 11px 12px;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 15.5px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .login-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.16);
+    }
+    .toggle-pass-btn {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px 6px;
+      color: var(--muted);
+    }
+    .login-error {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 12.5px;
+      font-weight: 600;
+      display: none;
+    }
+    .login-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .login-btn:hover { background: var(--navy-light); }
+    .login-hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+    .lock-banner {
+      max-width: 960px;
+      margin: 12px auto 0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #fef2f2;
+      border: 1.5px solid #ef4444;
+      color: #991b1b;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      display: none;
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP MẬT KHẨU -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-org">Trường THPT Phạm Ngũ Lão – Hải Phòng</div>
+      <h2 class="login-title">Cổng Đăng Ký HKPĐ & QP-AN</h2>
+      <p class="login-sub">Năm học 2026 – 2027 • Hạn nộp: 08h00 ngày 07/12/2026</p>
+
+      <form onsubmit="handleLogin(event)">
+        <label class="login-label" for="passInput">Mật khẩu truy cập hệ thống</label>
+        <div class="login-input-wrap">
+          <input
+            type="password"
+            id="passInput"
+            class="login-input"
+            placeholder="Nhập mật khẩu đăng ký..."
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="toggle-pass-btn" onclick="togglePassVisibility()" title="Hiện/ẩn mật khẩu">👁️</button>
+        </div>
+        <div id="loginError" class="login-error">Mật khẩu không chính xác. Vui lòng thử lại!</div>
+        <button type="submit" class="login-btn">🔐 Đăng nhập hệ thống</button>
+      </form>
+      <div class="login-hint">Dành cho GVCN và BCH Chi đoàn 39 lớp</div>
+    </div>
+  </div>
+
+  <div id="lockBanner" class="lock-banner">
+    🔒 ĐÃ HẾT HẠN NỘP ĐĂNG KÝ (Hạn chót: 08h00 ngày 07/12/2026). Hệ thống đã khóa gửi/cập nhật bài nộp mới; anh/chị vẫn có thể xem danh sách và xuất phiếu in A4.
+  </div>
+
+  <!-- MÀN HÌNH ĐĂNG NHẬP MẬT KHẨU -->
+  <div id="loginOverlay" class="login-overlay">
+    <div class="login-card">
+      <div class="login-org">Trường THPT Phạm Ngũ Lão – Hải Phòng</div>
+      <h2 class="login-title">Cổng Đăng Ký HKPĐ & QP-AN</h2>
+      <p class="login-sub">Năm học 2026 – 2027 • Hạn nộp: 08h00 ngày 07/12/2026</p>
+
+      <form onsubmit="handleLogin(event)">
+        <label class="login-label" for="passInput">Mật khẩu truy cập hệ thống</label>
+        <div class="login-input-wrap">
+          <input
+            type="password"
+            id="passInput"
+            class="login-input"
+            placeholder="Nhập mật khẩu đăng ký..."
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="toggle-pass-btn" onclick="togglePassVisibility()" title="Hiện/ẩn mật khẩu">👁️</button>
+        </div>
+        <div id="loginError" class="login-error">Mật khẩu không chính xác. Vui lòng thử lại!</div>
+        <button type="submit" class="login-btn">🔐 Đăng nhập hệ thống</button>
+      </form>
+      <div class="login-hint">Dành cho GVCN và BCH Chi đoàn 39 lớp</div>
+    </div>
+  </div>
+
   <!-- THANH CÔNG CỤ & CHUYỂN TAB -->
   <div class="topbar">
     <div class="topbar-inner">
@@ -762,11 +1027,13 @@
     </div>
   </div>
 
+  <div id="lockBanner" class="lock-banner">
+    🔒 ĐÃ HẾT HẠN NỘP ĐĂNG KÝ (Hạn chót: 08h00 ngày 07/12/2026). Hệ thống đã khóa gửi/cập nhật bài nộp mới; anh/chị vẫn có thể xem danh sách và xuất phiếu in A4.
+  </div>
+
   <div id="alertBox" class="alert-box"></div>
 
-  <!-- ===================================================================== -->
-  <!-- TAB 1: PHIẾU ĐĂNG KÝ CHUẨN HÀNH CHÍNH & XUẤT PHIẾU IN A4              -->
-  <!-- ===================================================================== -->
+  <!-- TAB 1: PHIẾU ĐĂNG KÝ CHUẨN HÀNH CHÍNH & XUẤT PHIẾU IN A4 -->
   <div id="tabForm">
     <div class="page">
       <div class="doc-header">
@@ -797,7 +1064,7 @@
       </div>
 
       <div class="rule-note">
-        <b>Hướng dẫn nhập nhanh:</b> Chọn <b>Lớp</b> để tự điền <b>GVCN</b> và lọc sẵn danh sách học sinh của lớp. Chạm vào ô họ tên, gõ <b>tên không dấu</b> (VD: <code>vu truong an</code>) và chạm chọn học sinh để tự điền <b>Họ tên + Ngày sinh</b>.
+        <b>Hướng dẫn nhập nhanh:</b> Chọn <b>Lớp</b> để tự điền <b>GVCN</b> và lọc sẵn danh sách học sinh của lớp. Chạm vào ô họ tên, gõ <b>tên không dấu</b> (VD: <code>vu truong an</code>) và chạm chọn học sinh để tự điền <b>Họ tên + Ngày sinh</b>. Hạn nộp: <b>08h00 ngày 07/12/2026</b>.
       </div>
 
       <div class="live-summary-bar" id="liveSummaryBar">
@@ -805,7 +1072,6 @@
         <span id="liveCheckStatus" style="font-weight:600; color:#1e40af;">Đã điền: 0 lượt VĐV</span>
       </div>
 
-      <!-- 1. HỘI KHỎE PHÙ ĐỔNG -->
       <div class="section-heading">1. Hội khỏe Phù Đổng</div>
       <table class="form-tbl">
         <thead>
@@ -821,10 +1087,8 @@
         <tbody id="hkpdBody"></tbody>
       </table>
 
-      <!-- 2. HỘI THAO QUỐC PHÒNG - AN NINH -->
       <div class="section-heading">2. Hội thao Quốc phòng – An ninh</div>
 
-      <!-- Khối 10: Điều lệnh đội ngũ (10 HS) -->
       <div id="qpanBoxK10">
         <div style="font-weight:bold; font-style:italic; margin-bottom:6px;">
           Điều lệnh đội ngũ từng người không súng và đội ngũ tiểu đội (10 học sinh)
@@ -843,7 +1107,6 @@
         </table>
       </div>
 
-      <!-- Khối 11 & Khối 12: 05 HS (ít nhất 01 nữ) -->
       <div id="qpanBoxK11_12" class="hidden">
         <div id="qpanSubTitle11_12" style="font-weight:bold; font-style:italic; margin-bottom:6px;"></div>
         <table class="form-tbl">
@@ -861,10 +1124,9 @@
       </div>
 
       <div class="print-footer-note">
-        * Lưu ý: Mỗi VĐV điền kinh đăng ký tối đa 02 nội dung. Các lớp nộp phiếu đăng ký trước hết tiết 1 buổi sáng ngày 07/12/2026 tại Văn phòng Đoàn trường.
+        * Lưu ý: Mỗi VĐV điền kinh đăng ký tối đa 02 nội dung. Các lớp nộp phiếu đăng ký trước 08h00 ngày 07/12/2026 tại Văn phòng Đoàn trường.
       </div>
 
-      <!-- KHỐI KÝ XÁC NHẬN -->
       <div class="sign-grid">
         <div>
           <p class="sign-title">Giáo viên chủ nhiệm</p>
@@ -900,7 +1162,6 @@
       </div>
     </div>
 
-    <!-- THANH CÔNG CỤ CỐ ĐỊNH DƯỚI ĐÁY CHO ĐIỆN THOẠI -->
     <div class="mobile-bottom-bar" id="mobileBottomBar">
       <button type="button" class="btn btn-reset" onclick="resetAll()">Xóa</button>
       <button type="button" class="btn btn-print" onclick="printOfficialForm()">🖨️ In A4</button>
@@ -908,9 +1169,7 @@
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- TAB 2: XEM TÌNH HÌNH & DANH SÁCH CÁC LỚP ĐÃ ĐĂNG KÝ                   -->
-  <!-- ===================================================================== -->
+  <!-- TAB 2: XEM TÌNH HÌNH & DANH SÁCH CÁC LỚP ĐÃ ĐĂNG KÝ -->
   <div id="tabMonitor" class="hidden">
     <div class="monitor-wrap">
       <div class="stats-grid">
@@ -989,18 +1248,124 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpwuUJowYPVgFE6rr4TofpZtpmEPkw8HQWPHfj46F8DuSGmiLcOJBWQqu9K6499sju/exec";
+    const ACCESS_PASSWORD = "gvcn@pnl";
+    // Hạn chót nộp đăng ký: 08h00 ngày 07/12/2026 (múi giờ Việt Nam +07:00)
+    const DEADLINE_MS = new Date("2026-12-07T08:00:00+07:00").getTime();
+
+    
+    const ACCESS_PASSWORD = "gvcn@pnl";
+    const DEADLINE_MS = new Date("2026-12-07T08:00:00+07:00").getTime();
+    let isDeadlineExpired = false;
+
+    function checkSessionAuth() {
+      try {
+        if (sessionStorage.getItem("pnl_hkpd_auth_ok") === "1") {
+          document.getElementById("loginOverlay").classList.add("hidden");
+        }
+      } catch (e) {}
+    }
+    checkSessionAuth();
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const val = document.getElementById("passInput").value;
+      const errEl = document.getElementById("loginError");
+      if (val === ACCESS_PASSWORD) {
+        errEl.style.display = "none";
+        try { sessionStorage.setItem("pnl_hkpd_auth_ok", "1"); } catch (err) {}
+        document.getElementById("loginOverlay").classList.add("hidden");
+      } else {
+        errEl.style.display = "block";
+        document.getElementById("passInput").focus();
+      }
+    }
+
+    function togglePassVisibility() {
+      const inp = document.getElementById("passInput");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    function evaluateDeadlineLock(serverLockedFlag) {
+      isDeadlineExpired = Boolean(serverLockedFlag) || (Date.now() > DEADLINE_MS);
+      const banner = document.getElementById("lockBanner");
+      const btnSub = document.getElementById("btnSubmit");
+      const btnSubMob = document.getElementById("btnSubmitMobile");
+
+      if (isDeadlineExpired) {
+        if (banner) banner.style.display = "block";
+        if (btnSub) { btnSub.disabled = true; btnSub.textContent = "🔒 Đã khóa nộp"; }
+        if (btnSubMob) { btnSubMob.disabled = true; btnSubMob.textContent = "🔒 Đã khóa nộp"; }
+      } else {
+        if (banner) banner.style.display = "none";
+        if (btnSub) { btnSub.disabled = false; btnSub.textContent = "📤 Gửi đăng ký"; }
+        if (btnSubMob) { btnSubMob.disabled = false; btnSubMob.textContent = "📤 Gửi đăng ký"; }
+      }
+    }
+    evaluateDeadlineLock(false);
+    setInterval(() => evaluateDeadlineLock(false), 30000);
 
     let STUDENTS = [];
     let TEACHERS = [];
     let ALL_REGISTRATIONS = [];
     let CLASS_STATUS_MAP = {};
     let selectedTeacher = null;
+    let isDeadlineExpired = false;
 
     const ALL_39_CLASSES = [
       ...Array.from({ length: 14 }, (_, i) => ({ lop: `10C${i + 1}`, khoi: "Khối 10" })),
       ...Array.from({ length: 13 }, (_, i) => ({ lop: `11B${i + 1}`, khoi: "Khối 11" })),
       ...Array.from({ length: 12 }, (_, i) => ({ lop: `12A${i + 1}`, khoi: "Khối 12" }))
     ];
+
+    // Xử lý đăng nhập mật khẩu
+    function checkSessionAuth() {
+      try {
+        if (sessionStorage.getItem("pnl_hkpd_auth_ok") === "1") {
+          document.getElementById("loginOverlay").classList.add("hidden");
+        }
+      } catch (e) {}
+    }
+    checkSessionAuth();
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const val = document.getElementById("passInput").value;
+      const errEl = document.getElementById("loginError");
+      if (val === ACCESS_PASSWORD) {
+        errEl.style.display = "none";
+        try { sessionStorage.setItem("pnl_hkpd_auth_ok", "1"); } catch (err) {}
+        document.getElementById("loginOverlay").classList.add("hidden");
+      } else {
+        errEl.style.display = "block";
+        document.getElementById("passInput").focus();
+      }
+    }
+
+    function togglePassVisibility() {
+      const inp = document.getElementById("passInput");
+      inp.type = inp.type === "password" ? "text" : "password";
+    }
+
+    // Kiểm tra khóa hạn nộp 08h00 ngày 07/12/2026
+    function evaluateDeadlineLock(serverLockedFlag) {
+      const nowMs = Date.now();
+      isDeadlineExpired = Boolean(serverLockedFlag) || (nowMs > DEADLINE_MS);
+      const banner = document.getElementById("lockBanner");
+      const btnSub = document.getElementById("btnSubmit");
+      const btnSubMob = document.getElementById("btnSubmitMobile");
+
+      if (isDeadlineExpired) {
+        banner.style.display = "block";
+        if (btnSub) { btnSub.disabled = true; btnSub.textContent = "🔒 Đã khóa nộp"; }
+        if (btnSubMob) { btnSubMob.disabled = true; btnSubMob.textContent = "🔒 Đã khóa nộp"; }
+      } else {
+        banner.style.display = "none";
+        if (btnSub) { btnSub.disabled = false; btnSub.textContent = "📤 Gửi đăng ký"; }
+        if (btnSubMob) { btnSubMob.disabled = false; btnSubMob.textContent = "📤 Gửi đăng ký"; }
+      }
+    }
+    evaluateDeadlineLock(false);
+    setInterval(() => evaluateDeadlineLock(false), 30000);
 
     function removeDiacritics(str) {
       return (str || "")
@@ -1016,7 +1381,6 @@
       return (str || "").toString().trim().toUpperCase().replace(/\s+/g, "");
     }
 
-    // Khởi tạo dropdown 39 lớp ở cả 2 tab
     const lopSelect = document.getElementById("lopSelect");
     const filterDetailLop = document.getElementById("filterDetailLop");
     [
@@ -1041,7 +1405,6 @@
       lopSelect.appendChild(og);
     });
 
-    // Dựng bảng 1. Hội khỏe Phù Đổng
     const hkpdRowsSpec = [
       { tt: "1", mon: "Điền kinh", rowspanMon: 4, nd: "100m (Nam)", mobileLabel: "1. Điền kinh • Chạy 100m (Nam)", genderHint: "Nam", idPrefix: "dk_100_nam", evMatch: "Điền kinh - 100m Nam" },
       { tt: "2", mon: null, nd: "1500m (Nam)", mobileLabel: "2. Điền kinh • Chạy 1500m (Nam)", genderHint: "Nam", idPrefix: "dk_1500_nam", evMatch: "Điền kinh - 1500m Nam" },
@@ -1085,7 +1448,6 @@
       hkpdBody.appendChild(tr);
     });
 
-    // Dựng bảng QP-AN Khối 10 (10 dòng)
     const k10Roles = [
       "Tiểu đội trưởng", "Chiến sĩ", "Chiến sĩ", "Chiến sĩ", "Chiến sĩ",
       "Chiến sĩ", "Chiến sĩ", "Chiến sĩ", "Chiến sĩ", "Chiến sĩ (Dự bị)"
@@ -1114,7 +1476,6 @@
       qpanK10Body.appendChild(tr);
     });
 
-    // Dựng bảng QP-AN Khối 11 & 12 (5 dòng)
     const qpanK11_12Body = document.getElementById("qpanK11_12Body");
     for (let i = 0; i < 5; i++) {
       const tr = document.createElement("tr");
@@ -1312,6 +1673,8 @@
         if (res.ok) {
           const json = await res.json();
           if (json.status === "ok" && Array.isArray(json.students)) {
+            if (typeof json.locked === 'boolean') evaluateDeadlineLock(json.locked);
+            if (typeof json.locked === "boolean") evaluateDeadlineLock(json.locked);
             hydrateSchoolLists(json.students, json.teachers || []);
             try {
               sessionStorage.setItem("pnl_school_data_v1", JSON.stringify({ students: json.students, teachers: json.teachers || [] }));
@@ -1492,6 +1855,7 @@
         const res = await fetch(`${APPS_SCRIPT_URL}?action=getRegistrations`);
         const json = await res.json();
         if (json.status === "ok") {
+          if (typeof json.locked === "boolean") evaluateDeadlineLock(json.locked);
           ALL_REGISTRATIONS = json.registrations || [];
           CLASS_STATUS_MAP = json.classStatus || {};
           updateStatsAndFilters();
@@ -1718,7 +2082,6 @@
       if (!lop) errors.push("Vui lòng chọn <b>Lớp</b> trên phiếu đăng ký.");
       if (!gvcn || !biThu) errors.push("Vui lòng nhập đầy đủ họ tên <b>Giáo viên chủ nhiệm</b> và <b>TM. BCH Chi đoàn</b>.");
 
-      // 1. Điền kinh
       const dkList = [
         { prefix: "dk_100_nam", label: "Điền kinh - 100m Nam", defGt: "Nam" },
         { prefix: "dk_1500_nam", label: "Điền kinh - 1500m Nam", defGt: "Nam" },
@@ -1740,7 +2103,6 @@
         }
       });
 
-      // 2. Cầu lông
       const clList = [
         { p1: "cl_nam_1", p2: "cl_nam_2", label: "Cầu lông - Đôi nam", defGt: "Nam" },
         { p1: "cl_nu_1", p2: "cl_nu_2", label: "Cầu lông - Đôi nữ", defGt: "Nữ" }
@@ -1767,7 +2129,6 @@
         }
       });
 
-      // 3. Cờ vua
       const cvNam = cleanStr(document.getElementById("cv_nam_name").value);
       if (cvNam) {
         entries.push({
@@ -1783,7 +2144,6 @@
         });
       }
 
-      // 4. QP-AN theo khối
       if (khoi === "Khối 10") {
         let count10 = 0;
         for (let i = 0; i < 10; i++) {
@@ -1852,6 +2212,17 @@
 
     async function submitForm() {
       hideAlert();
+      evaluateDeadlineLock(false);
+      if (isDeadlineExpired) {
+        showAlert('🔒 Đã hết hạn nộp đăng ký (hạn chót <b>08h00 ngày 07/12/2026</b>). Hệ thống đã khóa nhận bài nộp mới.', 'err');
+        return;
+      }
+      evaluateDeadlineLock(false);
+      if (isDeadlineExpired) {
+        showAlert("🔒 Đã hết hạn nộp đăng ký (hạn chót <b>08h00 ngày 07/12/2026</b>). Hệ thống đã khóa nhận bài nộp mới.", "err");
+        return;
+      }
+
       const res = collectAndValidate(false);
       if (res.error) {
         showAlert(res.error, "err");
@@ -1877,8 +2248,7 @@
       } catch (err) {
         showAlert("❌ Lỗi kết nối khi gửi dữ liệu. Vui lòng thử lại.", "err");
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "📤 Gửi đăng ký"; }
-        if (btnMob) { btnMob.disabled = false; btnMob.textContent = "📤 Gửi đăng ký"; }
+        evaluateDeadlineLock(false);
       }
     }
 
