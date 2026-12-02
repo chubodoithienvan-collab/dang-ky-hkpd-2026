@@ -3,650 +3,1464 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cổng Đăng Ký Thi Đấu HKPĐ & Hội Thao QP-AN 2026 - 2027 | THPT Phạm Ngũ Lão</title>
+  <title>Cổng Đăng Ký & Theo Dõi HKPĐ – Hội Thao QP-AN 2026 - 2027</title>
   <style>
     :root {
-      --primary: #1b365d;
-      --primary-light: #2c5282;
-      --accent: #d97706;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #cbd5e1;
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
+      --navy: #1b365d;
+      --navy-light: #2c5282;
+      --accent: #b45309;
+      --bg: #eef2f6;
+      --paper: #ffffff;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #222222;
+      --soft-line: #cbd5e1;
+      --ok-bg: #dcfce7;
+      --ok-fg: #166534;
+      --err-bg: #fee2e2;
+      --err-fg: #991b1b;
       --warn-bg: #fef3c7;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
+      color: var(--ink);
+      font-family: "Times New Roman", Times, serif;
+      font-size: 15px;
+      line-height: 1.4;
     }
-    .header {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+
+    /* Thanh điều hướng & Tabs */
+    .topbar {
+      background: var(--navy);
       color: #fff;
-      padding: 22px 16px;
-      text-align: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
     }
-    .header .org {
-      font-size: 13px;
-      letter-spacing: 0.6px;
-      text-transform: uppercase;
-      opacity: 0.9;
-      margin-bottom: 4px;
-    }
-    .header h1 {
-      margin: 4px 0;
-      font-size: 20px;
-      font-weight: 700;
-      text-transform: uppercase;
-    }
-    .header .sub {
-      font-size: 14px;
-      opacity: 0.95;
-    }
-    .deadline-badge {
-      display: inline-block;
-      margin-top: 10px;
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.35);
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .container {
-      max-width: 900px;
-      margin: 20px auto 48px;
-      padding: 0 14px;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
-      border: 1px solid #e2e8f0;
-    }
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-      margin: 0 0 14px;
-      padding-bottom: 8px;
-      border-bottom: 2px solid #e2e8f0;
+    .topbar-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 10px 16px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(255,255,255,0.12);
+      padding: 4px;
+      border-radius: 8px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.85);
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--navy);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+    }
+    .actions {
+      display: flex;
       flex-wrap: wrap;
       gap: 8px;
     }
-    .badge-khoi {
-      font-size: 12px;
-      background: #e0e7ff;
-      color: #1e40af;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-    }
-    .grid-3 {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 12px;
-    }
-    @media (max-width: 680px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: #334155;
-    }
-    input[type="text"], select {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      background: #fff;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    input[type="text"]:focus, select:focus {
-      outline: none;
-      border-color: var(--primary-light);
-      box-shadow: 0 0 0 3px rgba(44, 82, 130, 0.15);
-    }
-    .event-box {
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
-      background: #f8fafc;
-    }
-    .event-box h4 {
-      margin: 0 0 10px;
-      font-size: 14px;
-      color: var(--primary);
-    }
-    .note-box {
-      background: var(--warn-bg);
-      border-left: 4px solid var(--accent);
-      padding: 10px 14px;
-      border-radius: 6px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      color: #78350f;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-      text-align: left;
-    }
-    th {
-      background: #e2e8f0;
-      color: var(--primary);
-      font-weight: 700;
-      text-align: center;
-    }
-    td.center { text-align: center; }
-    .alert {
-      padding: 12px 14px;
-      border-radius: 8px;
-      font-size: 14px;
-      margin-bottom: 14px;
-      display: none;
-    }
-    .alert.error {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border: 1px solid #fca5a5;
-      display: block;
-    }
-    .alert.success {
-      background: var(--success-bg);
-      color: var(--success);
-      border: 1px solid #86efac;
-      display: block;
-    }
-    .btn-row {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      margin-top: 16px;
-    }
-    button {
+    .btn {
       border: none;
-      border-radius: 8px;
-      padding: 11px 20px;
-      font-size: 14px;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.08s, opacity 0.2s;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
     }
-    button:active { transform: scale(0.98); }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
+    .btn-send { background: #16a34a; color: #fff; }
+    .btn-send:hover { background: #15803d; }
+    .btn-print { background: #0284c7; color: #fff; }
+    .btn-print:hover { background: #0369a1; }
+    .btn-reset { background: #e5e7eb; color: #111827; }
+    .btn-reset:hover { background: #d1d5db; }
+    .btn-refresh { background: #f59e0b; color: #fff; }
+    .btn-refresh:hover { background: #d97706; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .alert-box {
+      max-width: 960px;
+      margin: 14px auto 0;
+      padding: 11px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      display: none;
     }
-    .btn-primary:hover { background: var(--primary-light); }
-    .btn-secondary {
-      background: #e2e8f0;
-      color: #1e293b;
+    .alert-box.ok { background: var(--ok-bg); color: var(--ok-fg); border: 1px solid #86efac; display: block; }
+    .alert-box.err { background: var(--err-bg); color: var(--err-fg); border: 1px solid #fca5a5; display: block; }
+
+    /* Trang A4 Phiếu Đăng Ký */
+    .page {
+      max-width: 960px;
+      margin: 18px auto 40px;
+      background: var(--paper);
+      padding: 28px 36px 38px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      border: 1px solid #d1d5db;
     }
-    .btn-secondary:hover { background: #cbd5e1; }
-    .btn-print {
-      background: #0f766e;
-      color: #fff;
+    @media (max-width: 720px) {
+      .page { padding: 16px 12px 28px; margin: 10px auto 30px; }
     }
-    .btn-print:hover { background: #115e59; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .hidden { display: none; }
-    .footer {
+
+    /* Quốc hiệu - Tiêu ngữ chuẩn văn bản Đoàn */
+    .doc-header {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 12px;
       text-align: center;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .doc-header { grid-template-columns: 1fr; gap: 12px; }
+    }
+    .hdr-col p { margin: 1px 0; }
+    .hdr-org-sub { font-size: 13.5px; text-transform: uppercase; }
+    .hdr-org-main { font-size: 14px; font-weight: bold; text-transform: uppercase; }
+    .hdr-nation { font-size: 14px; font-weight: bold; text-transform: uppercase; }
+    .hdr-line {
+      width: 135px;
+      height: 1.3px;
+      background: #111827;
+      margin: 3px auto 5px;
+    }
+    .hdr-meta { font-size: 14px; font-style: italic; margin-top: 3px !important; }
+
+    .doc-title-block {
+      text-align: center;
+      margin: 10px 0 14px;
+    }
+    .doc-title {
+      font-size: 17.5px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin: 0 0 3px;
+    }
+    .doc-subtitle {
+      font-size: 15px;
+      font-weight: bold;
+      margin: 0 0 8px;
+    }
+    .class-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: #f8fafc;
+      border: 1px solid var(--soft-line);
+      padding: 5px 14px;
+      border-radius: 6px;
+    }
+    .class-bar label { font-weight: bold; font-size: 15px; }
+    .class-bar select {
+      font-family: "Times New Roman", Times, serif;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 3px 10px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: #fff;
+    }
+    .print-class-title {
+      display: none;
+      font-size: 15.5px;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .section-heading {
+      font-size: 15px;
+      font-weight: bold;
+      margin: 14px 0 6px;
+      color: var(--ink);
+    }
+    .rule-note {
+      background: var(--warn-bg);
+      border-left: 3.5px solid var(--accent);
+      padding: 7px 11px;
+      font-size: 13px;
+      margin-bottom: 10px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    table.form-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 8px;
+    }
+    table.form-tbl th,
+    table.form-tbl td {
+      border: 1px solid var(--line);
+      padding: 5px 6px;
+      vertical-align: middle;
+    }
+    table.form-tbl th {
+      background: #f3f4f6;
+      text-align: center;
+      font-weight: bold;
+      font-size: 13.5px;
+    }
+    td.c-stt { text-align: center; width: 42px; font-weight: bold; }
+    td.c-mon { width: 105px; font-weight: bold; text-align: center; }
+    td.c-nd { width: 175px; }
+    td.c-gt { width: 84px; text-align: center; }
+    td.c-dob { width: 108px; text-align: center; }
+    td.c-note { width: 155px; }
+
+    /* Ô tìm kiếm gợi ý học sinh */
+    .suggest-box { position: relative; width: 100%; }
+    .hs-input {
+      width: 100%;
+      border: 1px solid transparent;
+      border-bottom: 1px dotted #6b7280;
+      background: transparent;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 14.5px;
+      padding: 2px 4px;
+      color: var(--ink);
+    }
+    .hs-input:focus {
+      outline: none;
+      background: #eff6ff;
+      border-bottom: 1.5px solid var(--navy-light);
+    }
+    .dob-input, .gt-select, .note-input {
+      width: 100%;
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 14px;
+      padding: 2px 3px;
+      color: var(--ink);
+    }
+    .dob-input { text-align: center; }
+    .gt-select { text-align: center; }
+    .dob-input:focus, .gt-select:focus, .note-input:focus {
+      outline: none;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      border-radius: 3px;
+    }
+
+    .dropdown-list {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 100%;
+      background: #ffffff;
+      border: 1px solid var(--navy-light);
+      border-radius: 6px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+      max-height: 210px;
+      overflow-y: auto;
+      z-index: 30;
+      display: none;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .dropdown-item {
+      padding: 7px 10px;
+      cursor: pointer;
+      border-bottom: 1px solid #f1f5f9;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .dropdown-item:hover { background: #dbeafe; }
+    .dropdown-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+
+    .print-footer-note {
+      font-size: 13px;
+      font-style: italic;
+      margin-top: 6px;
+    }
+
+    /* Khối xác nhận GVCN & BCH Chi đoàn */
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 16px;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .sign-grid { grid-template-columns: 1fr; gap: 24px; }
+    }
+    .sign-title { font-weight: bold; font-size: 14.5px; text-transform: uppercase; margin: 0; }
+    .sign-sub { font-style: italic; font-size: 13.5px; margin: 2px 0 42px; }
+    .teacher-picker { max-width: 280px; margin: 0 auto; position: relative; }
+    .teacher-input {
+      width: 100%;
+      text-align: center;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 15px;
+      font-weight: bold;
+      border: none;
+      border-bottom: 1px dashed #6b7280;
+      padding: 3px 6px;
+      background: transparent;
+    }
+    .teacher-input:focus {
+      outline: none;
+      background: #eff6ff;
+      border-bottom: 1.5px solid var(--navy-light);
+    }
+    .teacher-info-tag {
+      display: block;
+      margin-top: 4px;
       font-size: 12px;
       color: var(--muted);
-      margin-top: 24px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    /* TAB 2: THEO DÕI CÁC LỚP ĐĂNG KÝ */
+    .monitor-wrap {
+      max-width: 1000px;
+      margin: 18px auto 48px;
+      padding: 0 14px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 14px 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .stat-lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 24px; font-weight: 800; color: var(--navy); margin-top: 4px; }
+    .stat-val.green { color: #15803d; }
+    .stat-val.amber { color: #b45309; }
+
+    .monitor-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+      margin-bottom: 18px;
+    }
+    .monitor-hdr {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .monitor-hdr h2 {
+      margin: 0;
+      font-size: 16px;
+      color: var(--navy);
+    }
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-row select, .filter-row input {
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+
+    .class-grid-39 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+    .cls-tile {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      background: #f8fafc;
+      cursor: pointer;
+      transition: transform 0.1s, box-shadow 0.15s;
+    }
+    .cls-tile:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .cls-tile.submitted {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+    .cls-tile.late {
+      background: #fffbeb;
+      border-color: #fcd34d;
+    }
+    .cls-tile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--navy);
+    }
+    .pill {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .pill.ok { background: #dcfce7; color: #166534; }
+    .pill.late { background: #fef3c7; color: #92400e; }
+    .pill.no { background: #e2e8f0; color: #475569; }
+    .cls-tile-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+    .cls-tile-act {
+      margin-top: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--navy-light);
+    }
+
+    table.reg-list-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    table.reg-list-tbl th, table.reg-list-tbl td {
+      border: 1px solid #cbd5e1;
+      padding: 7px 9px;
+    }
+    table.reg-list-tbl th {
+      background: #f1f5f9;
+      color: var(--navy);
+      text-align: center;
+    }
+
+    .hidden { display: none !important; }
+
+    /* CHẾ ĐỘ XUẤT PHIẾU IN CHUẨN A4 */
+    @page {
+      size: A4 portrait;
+      margin: 12mm 14mm 12mm 16mm;
     }
     @media print {
-      body { background: #fff; }
-      .header { background: #fff; color: #000; border-bottom: 2px solid #000; box-shadow: none; padding: 10px 0; }
-      .deadline-badge, .btn-row, .note-box, .footer, #alertBox { display: none !important; }
-      .card { box-shadow: none; border: none; padding: 6px 0; margin-bottom: 10px; }
-      input, select { border: none; border-bottom: 1px dotted #000; border-radius: 0; padding: 2px 4px; }
+      body {
+        background: #fff !important;
+        font-family: "Times New Roman", Times, serif !important;
+        font-size: 12pt !important;
+        line-height: 1.25 !important;
+      }
+      .topbar, .alert-box, .rule-note, .dropdown-list, .teacher-info-tag, .class-bar, #tabMonitor {
+        display: none !important;
+      }
+      #tabForm { display: block !important; }
+      .print-class-title { display: block !important; }
+      .page {
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+      }
+      .doc-header {
+        grid-template-columns: 1fr 1.1fr !important;
+        margin-bottom: 8px !important;
+      }
+      .hdr-org-sub, .hdr-org-main, .hdr-nation { font-size: 11.5pt !important; }
+      .hdr-meta { font-size: 11.5pt !important; }
+      .doc-title-block { margin: 6px 0 8px !important; }
+      .doc-title { font-size: 14pt !important; }
+      .doc-subtitle { font-size: 12pt !important; margin-bottom: 2px !important; }
+      .section-heading { font-size: 12pt !important; margin: 8px 0 4px !important; }
+      table.form-tbl { margin-bottom: 6px !important; }
+      table.form-tbl th, table.form-tbl td {
+        padding: 3px 5px !important;
+        font-size: 11.5pt !important;
+        border: 1px solid #000 !important;
+      }
+      table.form-tbl th { background: #f2f2f2 !important; -webkit-print-color-adjust: exact; }
+      .hs-input, .dob-input, .gt-select, .note-input, .teacher-input {
+        border: none !important;
+        background: transparent !important;
+        font-size: 11.5pt !important;
+        padding: 0 2px !important;
+        color: #000 !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+      }
+      .sign-grid {
+        grid-template-columns: 1fr 1fr !important;
+        margin-top: 10px !important;
+        page-break-inside: avoid;
+      }
+      .sign-title { font-size: 12pt !important; }
+      .sign-sub { font-size: 11pt !important; margin-bottom: 38px !important; }
     }
   </style>
 </head>
 <body>
-  <div class="header">
-    <div class="org">Đoàn Phường Bạch Đằng – BCH Đoàn Trường THPT Phạm Ngũ Lão</div>
-    <h1>Đăng Ký Hội Khỏe Phù Đổng & Hội Thao QP-AN</h1>
-    <div class="sub">Năm học 2026 – 2027 (Dành cho 39 Chi đoàn / Lớp)</div>
-    <div class="deadline-badge">⏰ Hạn cuối nộp: Hết tiết 1 sáng Thứ Hai, ngày 07/12/2026</div>
+  <!-- THANH CÔNG CỤ & CHUYỂN TAB -->
+  <div class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">🏆 HKPĐ & HỘI THAO QP-AN 2026–2027</div>
+
+      <div class="nav-tabs">
+        <button type="button" id="btnTabForm" class="tab-btn active" onclick="switchTab('form')">📝 Phiếu đăng ký</button>
+        <button type="button" id="btnTabMonitor" class="tab-btn" onclick="switchTab('monitor')">📊 Xem các lớp đăng ký</button>
+      </div>
+
+      <div class="actions" id="formActions">
+        <button type="button" class="btn btn-reset" onclick="resetAll()">Làm mới</button>
+        <button type="button" class="btn btn-print" onclick="printOfficialForm()">🖨️ Xuất phiếu in A4</button>
+        <button type="button" id="btnSubmit" class="btn btn-send" onclick="submitForm()">📤 Gửi đăng ký</button>
+      </div>
+
+      <div class="actions hidden" id="monitorActions">
+        <button type="button" class="btn btn-refresh" onclick="loadRegistrations(true)">🔄 Tải mới dữ liệu</button>
+      </div>
+    </div>
   </div>
 
-  <div class="container">
-    <div id="alertBox" class="alert"></div>
+  <div id="alertBox" class="alert-box"></div>
 
-    <!-- BƯỚC 1: THÔNG TIN CHUNG CỦA LỚP -->
-    <div class="card">
-      <div class="card-title">
-        <span>I. THÔNG TIN CHI ĐOÀN / LỚP ĐĂNG KÝ</span>
-        <span id="khoiBadge" class="badge-khoi">Chưa chọn lớp</span>
+  <!-- ===================================================================== -->
+  <!-- TAB 1: PHIẾU ĐĂNG KÝ CHUẨN HÀNH CHÍNH & XUẤT PHIẾU IN A4              -->
+  <!-- ===================================================================== -->
+  <div id="tabForm">
+    <div class="page">
+      <div class="doc-header">
+        <div class="hdr-col">
+          <p class="hdr-org-sub">Đoàn phường Bạch Đằng</p>
+          <p class="hdr-org-main">BCH Đoàn trường THPT Phạm Ngũ Lão</p>
+          <div class="hdr-line"></div>
+          <p class="hdr-meta">Số: ………/ĐK-ĐTN</p>
+        </div>
+        <div class="hdr-col">
+          <p class="hdr-nation">Đoàn TNCS Hồ Chí Minh</p>
+          <div class="hdr-line"></div>
+          <p class="hdr-meta">Hải Phòng, ngày …… tháng 12 năm 2026</p>
+        </div>
       </div>
-      <div class="grid-3">
-        <div>
-          <label for="lopSelect">Chọn Lớp *</label>
-          <select id="lopSelect" onchange="onClassChange()">
+
+      <div class="doc-title-block">
+        <h1 class="doc-title">Danh sách đăng ký nội dung thi đấu</h1>
+        <div class="doc-subtitle">Hội khỏe Phù Đổng và Hội thao Quốc phòng – An ninh, năm học 2026 – 2027</div>
+        <div class="class-bar">
+          <label for="lopSelect">Lớp:</label>
+          <select id="lopSelect" onchange="onLopChange()">
             <option value="">-- Chọn lớp (39 lớp) --</option>
           </select>
+          <span id="dataStatus" style="font-size:12.5px; color:#4b5563; font-family:'Segoe UI',sans-serif;"></span>
         </div>
-        <div>
-          <label for="gvcnInput">Họ tên Giáo viên chủ nhiệm *</label>
-          <input type="text" id="gvcnInput" placeholder="VD: Nguyễn Thị Lan" />
-        </div>
-        <div>
-          <label for="biThuInput">Họ tên Bí thư Chi đoàn / Người nộp *</label>
-          <input type="text" id="biThuInput" placeholder="VD: Trần Minh Quân" />
-        </div>
-      </div>
-    </div>
-
-    <!-- BƯỚC 2: HỘI KHỎE PHÙ ĐỔNG -->
-    <div class="card">
-      <div class="card-title"><span>II. NỘI DUNG HỘI KHỎE PHÙ ĐỔNG</span></div>
-      <div class="note-box">
-        <strong>Quy định:</strong> Môn <b>Điền kinh</b> mỗi học sinh đăng ký tối đa <b>02 nội dung</b>. Môn <b>Cầu lông</b> và <b>Cờ vua</b> thi đấu vòng loại theo khối, chọn đại diện xuất sắc vào Chung kết toàn trường.
+        <div id="printClassTitle" class="print-class-title">Lớp: ………………</div>
       </div>
 
-      <div class="event-box">
-        <h4>1. Môn Điền kinh (Sân Tiểu đoàn 158)</h4>
-        <div class="grid-2">
-          <div>
-            <label>Chạy 100m (Nam)</label>
-            <input type="text" id="dk_100_nam" placeholder="Họ và tên VĐV Nam..." />
-          </div>
-          <div>
-            <label>Chạy 1500m (Nam)</label>
-            <input type="text" id="dk_1500_nam" placeholder="Họ và tên VĐV Nam..." />
-          </div>
-          <div>
-            <label>Chạy 100m (Nữ)</label>
-            <input type="text" id="dk_100_nu" placeholder="Họ và tên VĐV Nữ..." />
-          </div>
-          <div>
-            <label>Chạy 800m (Nữ)</label>
-            <input type="text" id="dk_800_nu" placeholder="Họ và tên VĐV Nữ..." />
-          </div>
+      <div class="rule-note">
+        <b>Hướng dẫn:</b> Chọn <b>Lớp</b> để tự động điền <b>GVCN</b> và bật gợi ý danh sách học sinh của lớp (gõ không dấu như <code>vu truong an</code> để tự điền <b>Họ tên + Ngày sinh</b>). Bấm <b>"Xuất phiếu in A4"</b> để in bản chuẩn nộp Đoàn trường.
+      </div>
+
+      <!-- 1. HỘI KHỎE PHÙ ĐỔNG -->
+      <div class="section-heading">1. Hội khỏe Phù Đổng</div>
+      <table class="form-tbl">
+        <thead>
+          <tr>
+            <th style="width:42px;">TT</th>
+            <th style="width:105px;">Môn thi</th>
+            <th style="width:175px;">Nội dung thi</th>
+            <th>Họ và tên học sinh</th>
+            <th style="width:108px;">Ngày sinh</th>
+            <th style="width:84px;">Giới tính</th>
+          </tr>
+        </thead>
+        <tbody id="hkpdBody"></tbody>
+      </table>
+
+      <!-- 2. HỘI THAO QUỐC PHÒNG - AN NINH -->
+      <div class="section-heading">2. Hội thao Quốc phòng – An ninh</div>
+
+      <!-- Khối 10: Điều lệnh đội ngũ (10 HS) -->
+      <div id="qpanBoxK10">
+        <div style="font-weight:bold; font-style:italic; margin-bottom:4px;">
+          Điều lệnh đội ngũ từng người không súng và đội ngũ tiểu đội (10 học sinh)
         </div>
-      </div>
-
-      <div class="event-box">
-        <h4>2. Môn Cầu lông (Nhà Đa năng)</h4>
-        <div class="grid-2">
-          <div>
-            <label>Đôi nam – VĐV 1</label>
-            <input type="text" id="cl_nam_1" placeholder="Họ tên VĐV 1..." />
-          </div>
-          <div>
-            <label>Đôi nam – VĐV 2</label>
-            <input type="text" id="cl_nam_2" placeholder="Họ tên VĐV 2..." />
-          </div>
-          <div>
-            <label>Đôi nữ – VĐV 1</label>
-            <input type="text" id="cl_nu_1" placeholder="Họ tên VĐV 1..." />
-          </div>
-          <div>
-            <label>Đôi nữ – VĐV 2</label>
-            <input type="text" id="cl_nu_2" placeholder="Họ tên VĐV 2..." />
-          </div>
-        </div>
-      </div>
-
-      <div class="event-box" style="margin-bottom:0;">
-        <h4>3. Môn Cờ vua (Phòng 16: Nam | Phòng 17: Nữ)</h4>
-        <div class="grid-2">
-          <div>
-            <label>Cá nhân Nam</label>
-            <input type="text" id="cv_nam" placeholder="Họ và tên VĐV Nam..." />
-          </div>
-          <div>
-            <label>Cá nhân Nữ</label>
-            <input type="text" id="cv_nu" placeholder="Họ và tên VĐV Nữ..." />
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- BƯỚC 3: HỘI THAO QUỐC PHÒNG - AN NINH (TỰ ĐỘNG ĐỔI THEO KHỐI) -->
-    <div class="card">
-      <div class="card-title">
-        <span>III. NỘI DUNG HỘI THAO QUỐC PHÒNG – AN NINH</span>
-        <span id="qpanSubtitle" class="badge-khoi">Vui lòng chọn lớp ở mục I</span>
-      </div>
-
-      <div id="qpanPlaceholder" style="color: var(--muted); font-size: 14px;">
-        Hãy chọn <b>Lớp</b> ở mục I để hệ thống hiển thị đúng biểu mẫu Hội thao QP-AN của Khối 10, Khối 11 hoặc Khối 12.
-      </div>
-
-      <!-- KHỐI 10: ĐIỀU LỆNH ĐỘI NGŨ (10 HS) -->
-      <div id="qpanK10" class="hidden">
-        <div class="note-box">
-          <strong>Khối 10 – Điều lệnh đội ngũ từng người không súng và đội ngũ tiểu đội:</strong> Gồm <b>10 học sinh</b> (01 Tiểu đội trưởng, 08 Chiến sĩ chính thức và 01 Chiến sĩ dự bị).
-        </div>
-        <table>
+        <table class="form-tbl">
           <thead>
             <tr>
-              <th style="width:55px;">TT</th>
+              <th style="width:42px;">TT</th>
               <th>Họ và tên học sinh</th>
-              <th style="width:120px;">Giới tính</th>
-              <th style="width:200px;">Vị trí / Nhiệm vụ</th>
+              <th style="width:108px;">Ngày sinh</th>
+              <th style="width:84px;">Giới tính</th>
+              <th style="width:155px;">Ghi chú</th>
             </tr>
           </thead>
-          <tbody id="k10Body"></tbody>
+          <tbody id="qpanK10Body"></tbody>
         </table>
       </div>
 
-      <!-- KHỐI 11 & KHỐI 12: 05 HS (ÍT NHẤT 01 NỮ) -->
-      <div id="qpanK11_12" class="hidden">
-        <div id="qpanRuleText" class="note-box"></div>
-        <table>
+      <!-- Khối 11 & Khối 12: 05 HS (ít nhất 01 nữ) -->
+      <div id="qpanBoxK11_12" class="hidden">
+        <div id="qpanSubTitle11_12" style="font-weight:bold; font-style:italic; margin-bottom:4px;"></div>
+        <table class="form-tbl">
           <thead>
             <tr>
-              <th style="width:55px;">TT</th>
-              <th style="width:130px;">Giới tính *</th>
-              <th>Họ và tên học sinh *</th>
-              <th style="width:190px;">Ghi chú</th>
+              <th style="width:42px;">TT</th>
+              <th style="width:84px;">Giới tính</th>
+              <th>Họ và tên học sinh</th>
+              <th style="width:108px;">Ngày sinh</th>
+              <th style="width:155px;">Ghi chú</th>
             </tr>
           </thead>
-          <tbody id="k11_12Body"></tbody>
+          <tbody id="qpanK11_12Body"></tbody>
         </table>
       </div>
-    </div>
 
-    <div class="btn-row">
-      <button type="button" class="btn-secondary" onclick="resetForm()">Làm mới</button>
-      <button type="button" class="btn-print" onclick="window.print()">🖨️ In phiếu nộp Đoàn trường</button>
-      <button type="button" id="submitBtn" class="btn-primary" onclick="submitRegistration()">📤 Gửi đăng ký trực tuyến</button>
-    </div>
+      <div class="print-footer-note">
+        * Lưu ý: Mỗi VĐV điền kinh đăng ký tối đa 02 nội dung. Các lớp nộp phiếu đăng ký trước hết tiết 1 buổi sáng ngày 07/12/2026 tại Văn phòng Đoàn trường.
+      </div>
 
-    <div class="footer">
-      BCH Đoàn Trường THPT Phạm Ngũ Lão – Hải Phòng | Hệ thống đăng ký tự động HKPĐ & Hội thao QP-AN 2026 – 2027
+      <!-- KHỐI KÝ XÁC NHẬN -->
+      <div class="sign-grid">
+        <div>
+          <p class="sign-title">Giáo viên chủ nhiệm</p>
+          <p class="sign-sub">(Ký, ghi rõ họ tên)</p>
+          <div class="teacher-picker">
+            <input
+              type="text"
+              id="gvcnName"
+              class="teacher-input"
+              placeholder="Gõ tên GV gợi ý..."
+              autocomplete="off"
+              oninput="showTeacherSuggestions(this.value)"
+              onfocus="showTeacherSuggestions(this.value)"
+            />
+            <div id="teacherDropdown" class="dropdown-list"></div>
+            <span id="gvcnMeta" class="teacher-info-tag"></span>
+          </div>
+        </div>
+
+        <div>
+          <p class="sign-title">TM. BCH Chi đoàn</p>
+          <p class="sign-sub">(Ký, ghi rõ họ tên)</p>
+          <div class="teacher-picker">
+            <input
+              type="text"
+              id="biThuName"
+              class="teacher-input"
+              placeholder="Ghi rõ họ tên Bí thư..."
+              autocomplete="off"
+            />
+            <span class="teacher-info-tag">Bí thư Chi đoàn xác nhận</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: XEM TÌNH HÌNH & DANH SÁCH CÁC LỚP ĐÃ ĐĂNG KÝ                   -->
+  <!-- ===================================================================== -->
+  <div id="tabMonitor" class="hidden">
+    <div class="monitor-wrap">
+      <!-- Thống kê tổng quan -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-lbl">Tổng số chi đoàn / lớp</div>
+          <div class="stat-val">39</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Số lớp đã nộp danh sách</div>
+          <div class="stat-val green" id="statSubmitted">0 / 39</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Số lớp chưa nộp</div>
+          <div class="stat-val amber" id="statPending">39</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-lbl">Tổng lượt VĐV đăng ký</div>
+          <div class="stat-val" id="statEntries">0</div>
+        </div>
+      </div>
+
+      <!-- Lưới trạng thái 39 lớp (Bấm vào từng lớp để xem hoặc nạp lên phiếu in) -->
+      <div class="monitor-card">
+        <div class="monitor-hdr">
+          <h2>1. Tiến độ nộp đăng ký 39 lớp (Bấm vào ô lớp để xem chi tiết & in phiếu)</h2>
+          <div class="filter-row">
+            <select id="filterKhoiTile" onchange="renderClassGrid()">
+              <option value="ALL">Tất cả 3 khối (39 lớp)</option>
+              <option value="Khối 10">Khối 10 (14 lớp)</option>
+              <option value="Khối 11">Khối 11 (13 lớp)</option>
+              <option value="Khối 12">Khối 12 (12 lớp)</option>
+            </select>
+            <select id="filterStatusTile" onchange="renderClassGrid()">
+              <option value="ALL">Tất cả trạng thái</option>
+              <option value="SUBMITTED">Đã nộp</option>
+              <option value="PENDING">Chưa nộp</option>
+            </select>
+          </div>
+        </div>
+        <div id="classGrid39" class="class-grid-39"></div>
+      </div>
+
+      <!-- Bảng chi tiết VĐV đã đăng ký -->
+      <div class="monitor-card">
+        <div class="monitor-hdr">
+          <h2 id="detailTableTitle">2. Danh sách chi tiết vận động viên đã đăng ký</h2>
+          <div class="filter-row">
+            <select id="filterDetailLop" onchange="renderDetailTable()">
+              <option value="ALL">-- Tất cả các lớp --</option>
+            </select>
+            <select id="filterDetailEvent" onchange="renderDetailTable()">
+              <option value="ALL">-- Tất cả nội dung thi --</option>
+            </select>
+            <input type="text" id="filterDetailSearch" placeholder="Tìm tên học sinh..." oninput="renderDetailTable()" />
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="reg-list-tbl">
+            <thead>
+              <tr>
+                <th style="width:45px;">TT</th>
+                <th style="width:75px;">Lớp</th>
+                <th style="width:155px;">Phân môn</th>
+                <th style="width:205px;">Nội dung thi đấu</th>
+                <th>Họ và tên học sinh</th>
+                <th style="width:75px;">Giới tính</th>
+                <th>Ngày sinh & Ghi chú</th>
+              </tr>
+            </thead>
+            <tbody id="detailTableBody">
+              <tr><td colspan="7" style="text-align:center; color:#64748b; padding:18px;">Đang tải dữ liệu đăng ký...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // CẤU HÌNH ĐƯỜNG DẪN WEB APP GOOGLE APPS SCRIPT (DÁN URL TRIỂN KHAI VÀO ĐÂY)
-    // =========================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpwuUJowYPVgFE6rr4TofpZtpmEPkw8HQWPHfj46F8DuSGmiLcOJBWQqu9K6499sju/exec";
 
-    // Khởi tạo danh sách 39 lớp: 10C1..10C14, 11B1..11B13, 12A1..12A12
-    const lopSelect = document.getElementById("lopSelect");
-    const groups = [
-      { label: "Khối 10 (10C1 – 10C14)", prefix: "10C", count: 14 },
-      { label: "Khối 11 (11B1 – 11B13)", prefix: "11B", count: 13 },
-      { label: "Khối 12 (12A1 – 12A12)", prefix: "12A", count: 12 }
+    let STUDENTS = [];
+    let TEACHERS = [];
+    let ALL_REGISTRATIONS = [];
+    let CLASS_STATUS_MAP = {};
+    let selectedTeacher = null;
+
+    const ALL_39_CLASSES = [
+      ...Array.from({ length: 14 }, (_, i) => ({ lop: `10C${i + 1}`, khoi: "Khối 10" })),
+      ...Array.from({ length: 13 }, (_, i) => ({ lop: `11B${i + 1}`, khoi: "Khối 11" })),
+      ...Array.from({ length: 12 }, (_, i) => ({ lop: `12A${i + 1}`, khoi: "Khối 12" }))
     ];
-    groups.forEach(g => {
-      const optGroup = document.createElement("optgroup");
-      optGroup.label = g.label;
-      for (let i = 1; i <= g.count; i++) {
+
+    function removeDiacritics(str) {
+      return (str || "")
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .replace(/đ/g, "d")
+        .replace(/Đ/g, "D")
+        .toLowerCase()
+        .trim();
+    }
+
+    // Khởi tạo dropdown 39 lớp ở cả 2 tab
+    const lopSelect = document.getElementById("lopSelect");
+    const filterDetailLop = document.getElementById("filterDetailLop");
+    [
+      { label: "Khối 10", prefix: "10C", count: 14 },
+      { label: "Khối 11", prefix: "11B", count: 13 },
+      { label: "Khối 12", prefix: "12A", count: 12 }
+    ].forEach(grp => {
+      const og = document.createElement("optgroup");
+      og.label = `${grp.label} (${grp.prefix}1 – ${grp.prefix}${grp.count})`;
+      for (let i = 1; i <= grp.count; i++) {
+        const cls = `${grp.prefix}${i}`;
         const opt = document.createElement("option");
-        opt.value = `${g.prefix}${i}`;
-        opt.textContent = `Lớp ${g.prefix}${i}`;
-        optGroup.appendChild(opt);
+        opt.value = cls;
+        opt.textContent = cls;
+        og.appendChild(opt);
+
+        const opt2 = document.createElement("option");
+        opt2.value = cls;
+        opt2.textContent = `Lớp ${cls}`;
+        filterDetailLop.appendChild(opt2);
       }
-      lopSelect.appendChild(optGroup);
+      lopSelect.appendChild(og);
     });
 
-    // Render sẵn 10 dòng cho Khối 10
+    // Dựng bảng 1. Hội khỏe Phù Đổng
+    const hkpdRowsSpec = [
+      { tt: "1", mon: "Điền kinh", rowspanMon: 4, nd: "100m (Nam)", genderHint: "Nam", idPrefix: "dk_100_nam", evMatch: "Điền kinh - 100m Nam" },
+      { tt: "2", mon: null, nd: "1500m (Nam)", genderHint: "Nam", idPrefix: "dk_1500_nam", evMatch: "Điền kinh - 1500m Nam" },
+      { tt: "3", mon: null, nd: "100m (Nữ)", genderHint: "Nữ", idPrefix: "dk_100_nu", evMatch: "Điền kinh - 100m Nữ" },
+      { tt: "4", mon: null, nd: "800m (Nữ)", genderHint: "Nữ", idPrefix: "dk_800_nu", evMatch: "Điền kinh - 800m Nữ" },
+      { tt: "5", mon: "Cầu lông", rowspanMon: 4, nd: "Đôi nam", rowspanNd: 2, genderHint: "Nam", idPrefix: "cl_nam_1", prefixLabel: "1. ", evMatch: "Cầu lông - Đôi nam" },
+      { tt: "6", mon: null, nd: null, genderHint: "Nam", idPrefix: "cl_nam_2", prefixLabel: "2. ", evMatch: "Cầu lông - Đôi nam" },
+      { tt: "7", mon: null, nd: "Đôi nữ", rowspanNd: 2, genderHint: "Nữ", idPrefix: "cl_nu_1", prefixLabel: "1. ", evMatch: "Cầu lông - Đôi nữ" },
+      { tt: "8", mon: null, nd: null, genderHint: "Nữ", idPrefix: "cl_nu_2", prefixLabel: "2. ", evMatch: "Cầu lông - Đôi nữ" },
+      { tt: "9", mon: "Cờ vua", rowspanMon: 2, nd: "Cá nhân nam", genderHint: "Nam", idPrefix: "cv_nam", evMatch: "Cờ vua - Cá nhân nam" },
+      { tt: "10", mon: null, nd: "Cá nhân nữ", genderHint: "Nữ", idPrefix: "cv_nu", evMatch: "Cờ vua - Cá nhân nữ" }
+    ];
+
+    const hkpdBody = document.getElementById("hkpdBody");
+    hkpdRowsSpec.forEach(item => {
+      const tr = document.createElement("tr");
+      let html = `<td class="c-stt">${item.tt}</td>`;
+      if (item.mon) html += `<td class="c-mon" rowspan="${item.rowspanMon}">${item.mon}</td>`;
+      if (item.nd) {
+        if (item.rowspanNd) html += `<td class="c-nd" rowspan="${item.rowspanNd}">${item.nd}</td>`;
+        else html += `<td class="c-nd">${item.nd}</td>`;
+      }
+      html += `
+        <td>
+          <div class="suggest-box">
+            <input type="text" class="hs-input" id="${item.idPrefix}_name" placeholder="${item.prefixLabel || ''}Gõ tên gợi ý..." autocomplete="off" />
+            <div class="dropdown-list" id="${item.idPrefix}_dd"></div>
+          </div>
+        </td>
+        <td class="c-dob"><input type="text" class="dob-input" id="${item.idPrefix}_dob" placeholder="dd/mm/yyyy" /></td>
+        <td class="c-gt">
+          <select class="gt-select" id="${item.idPrefix}_gt">
+            <option value="">--</option>
+            <option value="Nam" ${item.genderHint === "Nam" ? "selected" : ""}>Nam</option>
+            <option value="Nữ" ${item.genderHint === "Nữ" ? "selected" : ""}>Nữ</option>
+          </select>
+        </td>
+      `;
+      tr.innerHTML = html;
+      hkpdBody.appendChild(tr);
+    });
+
+    // Dựng bảng QP-AN Khối 10 (10 dòng)
     const k10Roles = [
       "Tiểu đội trưởng", "Chiến sĩ", "Chiến sĩ", "Chiến sĩ", "Chiến sĩ",
       "Chiến sĩ", "Chiến sĩ", "Chiến sĩ", "Chiến sĩ", "Chiến sĩ (Dự bị)"
     ];
-    const k10Body = document.getElementById("k10Body");
+    const qpanK10Body = document.getElementById("qpanK10Body");
     k10Roles.forEach((role, idx) => {
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td class="center">${idx + 1}</td>
-        <td><input type="text" id="k10_name_${idx}" placeholder="Họ và tên..." /></td>
+        <td class="c-stt">${idx + 1}</td>
         <td>
-          <select id="k10_gender_${idx}">
+          <div class="suggest-box">
+            <input type="text" class="hs-input" id="k10_name_${idx}" placeholder="Gõ tên gợi ý..." autocomplete="off" />
+            <div class="dropdown-list" id="k10_dd_${idx}"></div>
+          </div>
+        </td>
+        <td class="c-dob"><input type="text" class="dob-input" id="k10_dob_${idx}" placeholder="dd/mm/yyyy" /></td>
+        <td class="c-gt">
+          <select class="gt-select" id="k10_gt_${idx}">
             <option value="Nam">Nam</option>
             <option value="Nữ">Nữ</option>
           </select>
         </td>
-        <td class="center"><b>${role}</b></td>
+        <td class="c-note" style="text-align:center;"><b>${role}</b></td>
       `;
-      k10Body.appendChild(tr);
+      qpanK10Body.appendChild(tr);
     });
 
-    // Render sẵn 5 dòng cho Khối 11 & 12
-    const k11_12Body = document.getElementById("k11_12Body");
+    // Dựng bảng QP-AN Khối 11 & 12 (5 dòng)
+    const qpanK11_12Body = document.getElementById("qpanK11_12Body");
     for (let i = 0; i < 5; i++) {
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td class="center">${i + 1}</td>
-        <td>
-          <select id="k112_gender_${i}">
+        <td class="c-stt">${i + 1}</td>
+        <td class="c-gt">
+          <select class="gt-select" id="k112_gt_${i}">
             <option value="">-- Chọn --</option>
             <option value="Nam">Nam</option>
             <option value="Nữ">Nữ</option>
           </select>
         </td>
-        <td><input type="text" id="k112_name_${i}" placeholder="Họ và tên học sinh ${i + 1}..." /></td>
-        <td><input type="text" id="k112_note_${i}" placeholder="${i === 4 ? 'Ít nhất 01 Nữ...' : ''}" /></td>
+        <td>
+          <div class="suggest-box">
+            <input type="text" class="hs-input" id="k112_name_${i}" placeholder="Gõ tên gợi ý..." autocomplete="off" />
+            <div class="dropdown-list" id="k112_dd_${i}"></div>
+          </div>
+        </td>
+        <td class="c-dob"><input type="text" class="dob-input" id="k112_dob_${i}" placeholder="dd/mm/yyyy" /></td>
+        <td class="c-note"><input type="text" class="note-input" id="k112_note_${i}" placeholder="${i === 4 ? 'Ít nhất 01 Nữ...' : ''}" /></td>
       `;
-      k11_12Body.appendChild(tr);
+      qpanK11_12Body.appendChild(tr);
     }
 
-    function getKhoi(lop) {
-      if (!lop) return "";
-      if (lop.startsWith("10")) return "Khối 10";
-      if (lop.startsWith("11")) return "Khối 11";
-      if (lop.startsWith("12")) return "Khối 12";
-      return "";
+    // Autocomplete học sinh
+    function bindStudentAutocomplete() {
+      document.querySelectorAll(".hs-input").forEach(inp => {
+        const ddId = inp.id.replace("_name_", "_dd_").replace("_name", "_dd");
+        const dd = document.getElementById(ddId);
+        if (!dd) return;
+
+        const renderList = () => {
+          const lop = lopSelect.value;
+          const q = removeDiacritics(inp.value);
+          let pool = STUDENTS;
+          if (lop) {
+            const inClass = STUDENTS.filter(s => s.lop === lop);
+            pool = inClass.length > 0 ? inClass : STUDENTS;
+          }
+          const matches = q
+            ? pool.filter(s => removeDiacritics(s.hoTen).includes(q) || removeDiacritics(s.id || "").includes(q))
+            : pool.slice(0, 12);
+
+          if (matches.length === 0) {
+            dd.style.display = "none";
+            return;
+          }
+
+          dd.innerHTML = matches.slice(0, 12).map(st => `
+            <div class="dropdown-item" data-name="${st.hoTen}" data-dob="${st.ngaySinh || ""}" data-gt="${st.gioiTinh || ""}">
+              <span><b>${st.hoTen}</b></span>
+              <span class="dropdown-meta">${st.lop || ""} • ${st.ngaySinh || ""} ${st.gioiTinh ? "• " + st.gioiTinh : ""}</span>
+            </div>
+          `).join("");
+
+          dd.querySelectorAll(".dropdown-item").forEach(el => {
+            el.addEventListener("mousedown", (e) => {
+              e.preventDefault();
+              inp.value = el.getAttribute("data-name");
+              const dobEl = document.getElementById(inp.id.replace("_name", "_dob"));
+              const gtEl = document.getElementById(inp.id.replace("_name", "_gt"));
+              if (dobEl && el.getAttribute("data-dob")) dobEl.value = el.getAttribute("data-dob");
+              if (gtEl && el.getAttribute("data-gt")) gtEl.value = el.getAttribute("data-gt");
+              dd.style.display = "none";
+            });
+          });
+          dd.style.display = "block";
+        };
+
+        inp.addEventListener("input", renderList);
+        inp.addEventListener("focus", renderList);
+        inp.addEventListener("blur", () => setTimeout(() => { dd.style.display = "none"; }, 160));
+      });
     }
+    bindStudentAutocomplete();
 
-    function onClassChange() {
-      const lop = lopSelect.value;
-      const khoi = getKhoi(lop);
-      const badge = document.getElementById("khoiBadge");
-      const sub = document.getElementById("qpanSubtitle");
-      const placeholder = document.getElementById("qpanPlaceholder");
-      const box10 = document.getElementById("qpanK10");
-      const box112 = document.getElementById("qpanK11_12");
-      const ruleText = document.getElementById("qpanRuleText");
+    // Autocomplete giáo viên
+    function showTeacherSuggestions(queryText) {
+      const dd = document.getElementById("teacherDropdown");
+      const q = removeDiacritics(queryText);
+      const matches = q
+        ? TEACHERS.filter(t =>
+            removeDiacritics(t.hoTen).includes(q) ||
+            removeDiacritics(t.chucVu || "").includes(q) ||
+            removeDiacritics(t.dienThoai || "").includes(q)
+          )
+        : TEACHERS.slice(0, 12);
 
-      hideAlert();
-      if (!lop) {
-        badge.textContent = "Chưa chọn lớp";
-        sub.textContent = "Vui lòng chọn lớp ở mục I";
-        placeholder.classList.remove("hidden");
-        box10.classList.add("hidden");
-        box112.classList.add("hidden");
+      if (matches.length === 0) {
+        dd.style.display = "none";
         return;
       }
 
-      badge.textContent = `${lop} • ${khoi}`;
-      placeholder.classList.add("hidden");
+      dd.innerHTML = matches.slice(0, 12).map(t => {
+        const phoneFmt = t.dienThoai ? ("SĐT: 0" + t.dienThoai.replace(/^0/, "")) : "";
+        const meta = [t.chucVu, phoneFmt].filter(Boolean).join(" • ");
+        return `
+          <div class="dropdown-item" data-name="${t.hoTen}" data-role="${t.chucVu || ""}" data-phone="${t.dienThoai || ""}">
+            <span><b>${t.hoTen}</b></span>
+            <span class="dropdown-meta">${meta}</span>
+          </div>
+        `;
+      }).join("");
+
+      dd.querySelectorAll(".dropdown-item").forEach(el => {
+        el.addEventListener("mousedown", (e) => {
+          e.preventDefault();
+          const name = el.getAttribute("data-name");
+          const role = el.getAttribute("data-role");
+          const phone = el.getAttribute("data-phone");
+          const phoneFmt = phone ? ("SĐT: 0" + phone.replace(/^0/, "")) : "";
+          document.getElementById("gvcnName").value = name;
+          selectedTeacher = { hoTen: name, chucVu: role, dienThoai: phone };
+          document.getElementById("gvcnMeta").textContent = [role, phoneFmt].filter(Boolean).join(" • ");
+          dd.style.display = "none";
+        });
+      });
+      dd.style.display = "block";
+    }
+
+    document.getElementById("gvcnName").addEventListener("blur", () => {
+      setTimeout(() => { document.getElementById("teacherDropdown").style.display = "none"; }, 160);
+    });
+
+    // Tải danh sách 1.774 HS & 91 GV từ Google Sheets
+    async function loadSchoolData() {
+      const stEl = document.getElementById("dataStatus");
+      stEl.textContent = "(Đang đồng bộ DS HS & GV...)";
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getData`);
+        if (res.ok) {
+          const json = await res.json();
+          if (json.status === "ok") {
+            STUDENTS = json.students || [];
+            TEACHERS = json.teachers || [];
+            stEl.textContent = `(Đã đồng bộ ${STUDENTS.length} HS • ${TEACHERS.length} GV)`;
+            if (lopSelect.value) onLopChange();
+            return;
+          }
+        }
+      } catch (e) {}
+      stEl.textContent = "(Sẵn sàng nhập liệu)";
+    }
+    loadSchoolData();
+
+    function getKhoi(lop) {
+      if (!lop) return "Khối 10";
+      if (lop.startsWith("10")) return "Khối 10";
+      if (lop.startsWith("11")) return "Khối 11";
+      if (lop.startsWith("12")) return "Khối 12";
+      return "Khối 10";
+    }
+
+    function onLopChange() {
+      const lop = lopSelect.value;
+      const khoi = getKhoi(lop);
+      const box10 = document.getElementById("qpanBoxK10");
+      const box112 = document.getElementById("qpanBoxK11_12");
+      const sub112 = document.getElementById("qpanSubTitle11_12");
+      document.getElementById("printClassTitle").textContent = lop ? `Lớp: ${lop}` : "Lớp: ………………";
+
+      if (lop && TEACHERS.length > 0) {
+        const targetRole = removeDiacritics(`gvcn-${lop}`);
+        const matchedGv = TEACHERS.find(t => removeDiacritics(t.chucVu || "").replace(/\s+/g, "") === targetRole);
+        if (matchedGv) {
+          document.getElementById("gvcnName").value = matchedGv.hoTen;
+          const phoneFmt = matchedGv.dienThoai ? ("SĐT: 0" + matchedGv.dienThoai.replace(/^0/, "")) : "";
+          selectedTeacher = matchedGv;
+          document.getElementById("gvcnMeta").textContent = [matchedGv.chucVu, phoneFmt].filter(Boolean).join(" • ");
+        }
+      }
 
       if (khoi === "Khối 10") {
-        sub.textContent = "Khối 10: Điều lệnh đội ngũ (10 HS)";
         box10.classList.remove("hidden");
         box112.classList.add("hidden");
       } else if (khoi === "Khối 11") {
-        sub.textContent = "Khối 11: Tháo lắp súng AK (05 HS)";
         box10.classList.add("hidden");
         box112.classList.remove("hidden");
-        ruleText.innerHTML = "<strong>Khối 11 – Tháo lắp thông thường súng tiểu liên AK ban ngày:</strong> Mỗi lớp cử <b>05 học sinh</b>, trong đó có <b>ít nhất 01 học sinh Nữ</b> tham gia.";
+        sub112.textContent = "Tháo lắp thông thường súng tiểu liên AK ban ngày (05 học sinh, ít nhất phải có 1 HS nữ)";
       } else {
-        sub.textContent = "Khối 12: Chạy vũ trang (05 HS)";
         box10.classList.add("hidden");
         box112.classList.remove("hidden");
-        ruleText.innerHTML = "<strong>Khối 12 – Chạy vũ trang:</strong> Mỗi lớp cử <b>05 học sinh</b>, trong đó có <b>ít nhất 01 học sinh Nữ</b> tham gia.";
+        sub112.textContent = "Chạy vũ trang (mỗi lớp 5 HS, trong đó có ít nhất 1 HS nữ tham gia)";
       }
+    }
+
+    // Xuất phiếu in A4 chuẩn
+    function printOfficialForm() {
+      const lop = lopSelect.value;
+      if (!lop) {
+        showAlert("Vui lòng chọn <b>Lớp</b> trước khi xuất phiếu in A4.", "err");
+        return;
+      }
+      document.getElementById("printClassTitle").textContent = `Lớp: ${lop}`;
+      window.print();
+    }
+
+    // Chuyển đổi giữa Tab Phiếu đăng ký và Tab Xem các lớp đăng ký
+    function switchTab(tabName) {
+      hideAlert();
+      const tabForm = document.getElementById("tabForm");
+      const tabMonitor = document.getElementById("tabMonitor");
+      const btnForm = document.getElementById("btnTabForm");
+      const btnMonitor = document.getElementById("btnTabMonitor");
+      const formAct = document.getElementById("formActions");
+      const monAct = document.getElementById("monitorActions");
+
+      if (tabName === "form") {
+        tabForm.classList.remove("hidden");
+        tabMonitor.classList.add("hidden");
+        btnForm.classList.add("active");
+        btnMonitor.classList.remove("active");
+        formAct.classList.remove("hidden");
+        monAct.classList.add("hidden");
+      } else {
+        tabForm.classList.add("hidden");
+        tabMonitor.classList.remove("hidden");
+        btnForm.classList.remove("active");
+        btnMonitor.classList.add("active");
+        formAct.classList.add("hidden");
+        monAct.classList.remove("hidden");
+        loadRegistrations(false);
+      }
+    }
+
+    // Tải danh sách đăng ký của 39 lớp từ Google Sheets
+    async function loadRegistrations(showToast) {
+      const tbody = document.getElementById("detailTableBody");
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:18px;">⏳ Đang tải dữ liệu đăng ký của 39 lớp...</td></tr>';
+      try {
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=getRegistrations`);
+        const json = await res.json();
+        if (json.status === "ok") {
+          ALL_REGISTRATIONS = json.registrations || [];
+          CLASS_STATUS_MAP = json.classStatus || {};
+          updateStatsAndFilters();
+          renderClassGrid();
+          renderDetailTable();
+          if (showToast) showAlert("✅ Đã cập nhật dữ liệu mới nhất từ hệ thống Đoàn trường!", "ok");
+        }
+      } catch (e) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#b91c1c; padding:18px;">❌ Không tải được dữ liệu. Kiểm tra lại kết nối mạng hoặc bản triển khai Apps Script.</td></tr>';
+      }
+    }
+
+    function updateStatsAndFilters() {
+      const regByClass = {};
+      ALL_REGISTRATIONS.forEach(r => {
+        regByClass[r.lop] = (regByClass[r.lop] || 0) + 1;
+      });
+
+      let submittedCount = 0;
+      ALL_39_CLASSES.forEach(c => {
+        if (regByClass[c.lop] > 0) submittedCount++;
+      });
+
+      document.getElementById("statSubmitted").textContent = `${submittedCount} / 39`;
+      document.getElementById("statPending").textContent = `${39 - submittedCount}`;
+      document.getElementById("statEntries").textContent = `${ALL_REGISTRATIONS.length}`;
+
+      // Nạp danh sách nội dung thi vào dropdown lọc
+      const evSel = document.getElementById("filterDetailEvent");
+      const currentEv = evSel.value;
+      const uniqueEvents = [...new Set(ALL_REGISTRATIONS.map(r => r.noiDung))];
+      evSel.innerHTML = '<option value="ALL">-- Tất cả nội dung thi --</option>' +
+        uniqueEvents.map(ev => `<option value="${ev}">${ev}</option>`).join("");
+      if (uniqueEvents.includes(currentEv)) evSel.value = currentEv;
+    }
+
+    function renderClassGrid() {
+      const grid = document.getElementById("classGrid39");
+      const fKhoi = document.getElementById("filterKhoiTile").value;
+      const fSt = document.getElementById("filterStatusTile").value;
+
+      const regByClass = {};
+      ALL_REGISTRATIONS.forEach(r => {
+        regByClass[r.lop] = (regByClass[r.lop] || 0) + 1;
+      });
+
+      const filtered = ALL_39_CLASSES.filter(c => {
+        if (fKhoi !== "ALL" && c.khoi !== fKhoi) return false;
+        const count = regByClass[c.lop] || 0;
+        if (fSt === "SUBMITTED" && count === 0) return false;
+        if (fSt === "PENDING" && count > 0) return false;
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(c => {
+        const count = regByClass[c.lop] || 0;
+        const stObj = CLASS_STATUS_MAP[c.lop] || {};
+        const isLate = stObj.trangThaiNop === "Nộp muộn";
+        let tileCls = "cls-tile";
+        let pillHtml = '<span class="pill no">Chưa nộp</span>';
+        if (count > 0) {
+          if (isLate) {
+            tileCls += " late";
+            pillHtml = '<span class="pill late">Nộp muộn</span>';
+          } else {
+            tileCls += " submitted";
+            pillHtml = '<span class="pill ok">Đã nộp</span>';
+          }
+        }
+        return `
+          <div class="${tileCls}" onclick="inspectClass('${c.lop}')">
+            <div class="cls-tile-top">
+              <span>${c.lop}</span>
+              ${pillHtml}
+            </div>
+            <div class="cls-tile-sub">${count > 0 ? `Đã đăng ký: <b>${count}</b> lượt` : "Chưa có dữ liệu"}</div>
+            <div class="cls-tile-act">${count > 0 ? "🔍 Xem & Nạp in phiếu →" : "➕ Nhập cho lớp này →"}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderDetailTable() {
+      const tbody = document.getElementById("detailTableBody");
+      const fLop = document.getElementById("filterDetailLop").value;
+      const fEv = document.getElementById("filterDetailEvent").value;
+      const fSearch = removeDiacritics(document.getElementById("filterDetailSearch").value);
+
+      const rows = ALL_REGISTRATIONS.filter(r => {
+        if (fLop !== "ALL" && r.lop !== fLop) return false;
+        if (fEv !== "ALL" && r.noiDung !== fEv) return false;
+        if (fSearch && !removeDiacritics(r.hoTen).includes(fSearch) && !removeDiacritics(r.lop).includes(fSearch)) return false;
+        return true;
+      });
+
+      document.getElementById("detailTableTitle").textContent =
+        fLop === "ALL"
+          ? `2. Danh sách chi tiết vận động viên đã đăng ký (${rows.length} lượt)`
+          : `2. Danh sách đăng ký của Lớp ${fLop} (${rows.length} lượt)`;
+
+      if (rows.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:18px;">Chưa có dữ liệu phù hợp với bộ lọc.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map((r, idx) => `
+        <tr>
+          <td style="text-align:center;">${idx + 1}</td>
+          <td style="text-align:center; font-weight:700; color:#1b365d;">${r.lop}</td>
+          <td>${r.phanMon}</td>
+          <td>${r.noiDung}</td>
+          <td style="font-weight:700;">${r.hoTen}</td>
+          <td style="text-align:center;">${r.gioiTinh}</td>
+          <td style="font-size:12px; color:#475569;">${r.ghiChu}</td>
+        </tr>
+      `).join("");
+    }
+
+    // Bấm vào 1 lớp trong Tab 2 -> Nạp dữ liệu lớp đó vào Phiếu đăng ký để xem/sửa/in A4 ngay!
+    function inspectClass(lop) {
+      const classRows = ALL_REGISTRATIONS.filter(r => r.lop === lop);
+      switchTab("form");
+      clearInputsOnly();
+      lopSelect.value = lop;
+      onLopChange();
+
+      if (classRows.length === 0) {
+        showAlert(`Lớp <b>${lop}</b> chưa nộp đăng ký. Anh/chị có thể nhập trực tiếp trên phiếu này.`, "ok");
+        return;
+      }
+
+      // Parse thông tin GVCN, Bí thư, Ngày sinh từ ghi chú
+      const parseMeta = (noteStr) => {
+        const parts = (noteStr || "").split("|").map(s => s.trim());
+        let dob = "", role = "", gvcn = "", biThu = "";
+        parts.forEach(p => {
+          if (p.startsWith("NS:")) dob = p.replace("NS:", "").trim();
+          else if (p.startsWith("GVCN:")) gvcn = p.replace("GVCN:", "").trim();
+          else if (p.startsWith("Bí thư:")) biThu = p.replace("Bí thư:", "").trim();
+          else role = p;
+        });
+        return { dob, role, gvcn, biThu };
+      };
+
+      const firstMeta = parseMeta(classRows[0].ghiChu);
+      if (firstMeta.gvcn) document.getElementById("gvcnName").value = firstMeta.gvcn;
+      if (firstMeta.biThu) document.getElementById("biThuName").value = firstMeta.biThu;
+
+      // Đổ dữ liệu vào các ô HKPĐ
+      let clNamIdx = 0;
+      let clNuIdx = 0;
+      const qpanRows = [];
+
+      classRows.forEach(r => {
+        const m = parseMeta(r.ghiChu);
+        if (r.noiDung === "Cầu lông - Đôi nam") {
+          const p = clNamIdx === 0 ? "cl_nam_1" : "cl_nam_2";
+          clNamIdx++;
+          document.getElementById(`${p}_name`).value = r.hoTen;
+          document.getElementById(`${p}_dob`).value = m.dob;
+          document.getElementById(`${p}_gt`).value = r.gioiTinh || "Nam";
+        } else if (r.noiDung === "Cầu lông - Đôi nữ") {
+          const p = clNuIdx === 0 ? "cl_nu_1" : "cl_nu_2";
+          clNuIdx++;
+          document.getElementById(`${p}_name`).value = r.hoTen;
+          document.getElementById(`${p}_dob`).value = m.dob;
+          document.getElementById(`${p}_gt`).value = r.gioiTinh || "Nữ";
+        } else if (r.phanMon === "Hội khỏe Phù Đổng") {
+          const spec = hkpdRowsSpec.find(s => s.evMatch === r.noiDung);
+          if (spec) {
+            document.getElementById(`${spec.idPrefix}_name`).value = r.hoTen;
+            document.getElementById(`${spec.idPrefix}_dob`).value = m.dob;
+            document.getElementById(`${spec.idPrefix}_gt`).value = r.gioiTinh || spec.genderHint;
+          }
+        } else {
+          qpanRows.push({ ...r, parsed: m });
+        }
+      });
+
+      // Đổ dữ liệu QP-AN
+      const khoi = getKhoi(lop);
+      if (khoi === "Khối 10") {
+        qpanRows.slice(0, 10).forEach((r, idx) => {
+          document.getElementById(`k10_name_${idx}`).value = r.hoTen;
+          document.getElementById(`k10_dob_${idx}`).value = r.parsed.dob;
+          document.getElementById(`k10_gt_${idx}`).value = r.gioiTinh || "Nam";
+        });
+      } else {
+        qpanRows.slice(0, 5).forEach((r, idx) => {
+          document.getElementById(`k112_name_${idx}`).value = r.hoTen;
+          document.getElementById(`k112_dob_${idx}`).value = r.parsed.dob;
+          document.getElementById(`k112_gt_${idx}`).value = r.gioiTinh || "";
+          document.getElementById(`k112_note_${idx}`).value = r.parsed.role || "";
+        });
+      }
+
+      showAlert(`📋 Đã nạp phiếu đăng ký của <b>Lớp ${lop}</b> (${classRows.length} lượt). Anh/chị có thể bấm <b>"🖨️ Xuất phiếu in A4"</b> ngay!`, "ok");
     }
 
     function showAlert(msg, type) {
       const box = document.getElementById("alertBox");
-      box.className = `alert ${type}`;
+      box.className = `alert-box ${type}`;
       box.innerHTML = msg;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function hideAlert() {
       const box = document.getElementById("alertBox");
-      box.className = "alert";
+      box.className = "alert-box";
       box.innerHTML = "";
     }
 
-    function normalizeName(s) {
-      return s.trim().replace(/\s+/g, " ");
+    function cleanStr(s) {
+      return (s || "").trim().replace(/\s+/g, " ");
     }
 
-    function validateAndBuildPayload() {
+    function collectAndValidate() {
       const lop = lopSelect.value;
       const khoi = getKhoi(lop);
-      const gvcn = normalizeName(document.getElementById("gvcnInput").value);
-      const biThu = normalizeName(document.getElementById("biThuInput").value);
+      const gvcn = cleanStr(document.getElementById("gvcnName").value);
+      const biThu = cleanStr(document.getElementById("biThuName").value);
 
-      if (!lop) return { error: "Vui lòng chọn <b>Lớp</b> trước khi gửi đăng ký." };
-      if (!gvcn || !biThu) return { error: "Vui lòng nhập đầy đủ họ tên <b>Giáo viên chủ nhiệm</b> và <b>Bí thư Chi đoàn</b>." };
+      if (!lop) return { error: "Vui lòng chọn <b>Lớp</b> trên phiếu đăng ký." };
+      if (!gvcn || !biThu) return { error: "Vui lòng nhập đầy đủ họ tên <b>Giáo viên chủ nhiệm</b> và <b>TM. BCH Chi đoàn</b>." };
 
       const entries = [];
       const errors = [];
-
-      // 1. Kiểm tra Điền kinh (tối đa 2 nội dung / 1 HS)
-      const dkFields = [
-        { id: "dk_100_nam", label: "Điền kinh - 100m Nam", gender: "Nam" },
-        { id: "dk_1500_nam", label: "Điền kinh - 1500m Nam", gender: "Nam" },
-        { id: "dk_100_nu", label: "Điền kinh - 100m Nữ", gender: "Nữ" },
-        { id: "dk_800_nu", label: "Điền kinh - 800m Nữ", gender: "Nữ" }
-      ];
       const dkCount = {};
-      dkFields.forEach(f => {
-        const val = normalizeName(document.getElementById(f.id).value);
-        if (val) {
-          const key = val.toLowerCase();
-          dkCount[key] = (dkCount[key] || 0) + 1;
-          if (dkCount[key] > 2) {
-            errors.push(`Học sinh <b>${val}</b> đăng ký quá 02 nội dung Điền kinh.`);
-          }
-          entries.push({
-            lop, khoi, phanMon: "Hội khỏe Phù Đổng",
-            noiDung: f.label, hoTen: val, gioiTinh: f.gender, ghiChu: "VĐV chính thức"
-          });
+
+      // 1. Điền kinh
+      const dkList = [
+        { prefix: "dk_100_nam", label: "Điền kinh - 100m Nam", defGt: "Nam" },
+        { prefix: "dk_1500_nam", label: "Điền kinh - 1500m Nam", defGt: "Nam" },
+        { prefix: "dk_100_nu", label: "Điền kinh - 100m Nữ", defGt: "Nữ" },
+        { prefix: "dk_800_nu", label: "Điền kinh - 800m Nữ", defGt: "Nữ" }
+      ];
+      dkList.forEach(item => {
+        const name = cleanStr(document.getElementById(`${item.prefix}_name`).value);
+        const dob = cleanStr(document.getElementById(`${item.prefix}_dob`).value);
+        const gt = document.getElementById(`${item.prefix}_gt`).value || item.defGt;
+        if (name) {
+          const k = removeDiacritics(name);
+          dkCount[k] = (dkCount[k] || 0) + 1;
+          if (dkCount[k] > 2) errors.push(`Học sinh <b>${name}</b> đăng ký quá 02 nội dung Điền kinh.`);
+          entries.push({ lop, khoi, phanMon: "Hội khỏe Phù Đổng", noiDung: item.label, hoTen: name, ngaySinh: dob, gioiTinh: gt, ghiChu: "VĐV chính thức" });
         }
       });
 
       // 2. Cầu lông
-      const clPairs = [
-        { ids: ["cl_nam_1", "cl_nam_2"], label: "Cầu lông - Đôi nam", gender: "Nam" },
-        { ids: ["cl_nu_1", "cl_nu_2"], label: "Cầu lông - Đôi nữ", gender: "Nữ" }
+      const clList = [
+        { p1: "cl_nam_1", p2: "cl_nam_2", label: "Cầu lông - Đôi nam", defGt: "Nam" },
+        { p1: "cl_nu_1", p2: "cl_nu_2", label: "Cầu lông - Đôi nữ", defGt: "Nữ" }
       ];
-      clPairs.forEach(p => {
-        const n1 = normalizeName(document.getElementById(p.ids[0]).value);
-        const n2 = normalizeName(document.getElementById(p.ids[1]).value);
+      clList.forEach(pair => {
+        const n1 = cleanStr(document.getElementById(`${pair.p1}_name`).value);
+        const d1 = cleanStr(document.getElementById(`${pair.p1}_dob`).value);
+        const g1 = document.getElementById(`${pair.p1}_gt`).value || pair.defGt;
+
+        const n2 = cleanStr(document.getElementById(`${pair.p2}_name`).value);
+        const d2 = cleanStr(document.getElementById(`${pair.p2}_dob`).value);
+        const g2 = document.getElementById(`${pair.p2}_gt`).value || pair.defGt;
+
         if ((n1 && !n2) || (!n1 && n2)) {
-          errors.push(`Nội dung <b>${p.label}</b> phải nhập đủ cả 02 VĐV trong một đôi.`);
+          errors.push(`Nội dung <b>${pair.label}</b> phải có đủ cả 02 VĐV.`);
         } else if (n1 && n2) {
-          if (n1.toLowerCase() === n2.toLowerCase()) {
-            errors.push(`Nội dung <b>${p.label}</b> bị trùng tên hai VĐV.`);
-          }
-          entries.push({ lop, khoi, phanMon: "Hội khỏe Phù Đổng", noiDung: p.label, hoTen: n1, gioiTinh: p.gender, ghiChu: "VĐV 1" });
-          entries.push({ lop, khoi, phanMon: "Hội khỏe Phù Đổng", noiDung: p.label, hoTen: n2, gioiTinh: p.gender, ghiChu: "VĐV 2" });
+          if (removeDiacritics(n1) === removeDiacritics(n2)) errors.push(`Nội dung <b>${pair.label}</b> bị trùng tên hai VĐV.`);
+          entries.push({ lop, khoi, phanMon: "Hội khỏe Phù Đổng", noiDung: pair.label, hoTen: n1, ngaySinh: d1, gioiTinh: g1, ghiChu: "VĐV 1" });
+          entries.push({ lop, khoi, phanMon: "Hội khỏe Phù Đổng", noiDung: pair.label, hoTen: n2, ngaySinh: d2, gioiTinh: g2, ghiChu: "VĐV 2" });
         }
       });
 
       // 3. Cờ vua
-      const cvNam = normalizeName(document.getElementById("cv_nam").value);
-      const cvNu = normalizeName(document.getElementById("cv_nu").value);
-      if (cvNam) entries.push({ lop, khoi, phanMon: "Hội khỏe Phù Đổng", noiDung: "Cờ vua - Cá nhân nam", hoTen: cvNam, gioiTinh: "Nam", ghiChu: "" });
-      if (cvNu) entries.push({ lop, khoi, phanMon: "Hội khỏe Phù Đổng", noiDung: "Cờ vua - Cá nhân nữ", hoTen: cvNu, gioiTinh: "Nữ", ghiChu: "" });
+      const cvNam = cleanStr(document.getElementById("cv_nam_name").value);
+      if (cvNam) {
+        entries.push({
+          lop, khoi, phanMon: "Hội khỏe Phù Đổng", noiDung: "Cờ vua - Cá nhân nam",
+          hoTen: cvNam, ngaySinh: cleanStr(document.getElementById("cv_nam_dob").value), gioiTinh: "Nam", ghiChu: ""
+        });
+      }
+      const cvNu = cleanStr(document.getElementById("cv_nu_name").value);
+      if (cvNu) {
+        entries.push({
+          lop, khoi, phanMon: "Hội khỏe Phù Đổng", noiDung: "Cờ vua - Cá nhân nữ",
+          hoTen: cvNu, ngaySinh: cleanStr(document.getElementById("cv_nu_dob").value), gioiTinh: "Nữ", ghiChu: ""
+        });
+      }
 
-      // 4. Hội thao QP-AN theo khối
+      // 4. QP-AN theo khối
       if (khoi === "Khối 10") {
-        let filled = 0;
+        let count10 = 0;
         for (let i = 0; i < 10; i++) {
-          const name = normalizeName(document.getElementById(`k10_name_${i}`).value);
-          const gender = document.getElementById(`k10_gender_${i}`).value;
+          const name = cleanStr(document.getElementById(`k10_name_${i}`).value);
+          const dob = cleanStr(document.getElementById(`k10_dob_${i}`).value);
+          const gt = document.getElementById(`k10_gt_${i}`).value;
           if (name) {
-            filled++;
-            entries.push({
-              lop, khoi, phanMon: "Hội thao QP-AN",
-              noiDung: "Điều lệnh đội ngũ (K10)",
-              hoTen: name, gioiTinh: gender, ghiChu: k10Roles[i]
-            });
+            count10++;
+            entries.push({ lop, khoi, phanMon: "Hội thao QP-AN", noiDung: "Điều lệnh đội ngũ (K10)", hoTen: name, ngaySinh: dob, gioiTinh: gt, ghiChu: k10Roles[i] });
           }
         }
-        if (filled > 0 && filled < 10) {
-          errors.push(`Khối 10 nội dung <b>Điều lệnh đội ngũ</b> cần nhập đủ 10 học sinh (hiện mới nhập ${filled}/10).`);
-        }
+        if (count10 > 0 && count10 < 10) errors.push(`Điều lệnh đội ngũ Khối 10 cần đủ 10 học sinh (hiện có ${count10}/10).`);
       } else {
-        const eventName = khoi === "Khối 11" ? "Tháo lắp súng AK (K11)" : "Chạy vũ trang (K12)";
-        let filled = 0;
-        let femaleCount = 0;
+        const ndQpan = khoi === "Khối 11" ? "Tháo lắp súng AK (K11)" : "Chạy vũ trang (K12)";
+        let count112 = 0;
+        let female112 = 0;
         for (let i = 0; i < 5; i++) {
-          const name = normalizeName(document.getElementById(`k112_name_${i}`).value);
-          const gender = document.getElementById(`k112_gender_${i}`).value;
-          const note = normalizeName(document.getElementById(`k112_note_${i}`).value);
-          if (name || gender) {
-            if (!name || !gender) {
-              errors.push(`Hội thao QP-AN dòng ${i + 1}: Vui lòng nhập đủ cả <b>Giới tính</b> và <b>Họ và tên</b>.`);
-            } else {
-              filled++;
-              if (gender === "Nữ") femaleCount++;
-              entries.push({
-                lop, khoi, phanMon: "Hội thao QP-AN",
-                noiDung: eventName, hoTen: name, gioiTinh: gender, ghiChu: note
-              });
-            }
+          const name = cleanStr(document.getElementById(`k112_name_${i}`).value);
+          const dob = cleanStr(document.getElementById(`k112_dob_${i}`).value);
+          const gt = document.getElementById(`k112_gt_${i}`).value;
+          const note = cleanStr(document.getElementById(`k112_note_${i}`).value);
+          if (name) {
+            if (!gt) errors.push(`QP-AN dòng ${i + 1}: Chưa chọn giới tính cho HS <b>${name}</b>.`);
+            count112++;
+            if (gt === "Nữ") female112++;
+            entries.push({ lop, khoi, phanMon: "Hội thao QP-AN", noiDung: ndQpan, hoTen: name, ngaySinh: dob, gioiTinh: gt, ghiChu: note });
           }
         }
-        if (filled > 0) {
-          if (filled !== 5) {
-            errors.push(`${khoi} nội dung <b>${eventName}</b> yêu cầu đúng <b>05 học sinh</b> (hiện có ${filled}/5).`);
-          }
-          if (femaleCount < 1) {
-            errors.push(`${khoi} nội dung <b>${eventName}</b> bắt buộc có <b>ít nhất 01 học sinh Nữ</b> tham gia.`);
-          }
+        if (count112 > 0) {
+          if (count112 !== 5) errors.push(`${khoi} (${ndQpan}) yêu cầu đúng <b>05 học sinh</b> (hiện có ${count112}/5).`);
+          if (female112 < 1) errors.push(`${khoi} (${ndQpan}) bắt buộc có <b>ít nhất 01 học sinh Nữ</b>.`);
         }
       }
 
-      if (entries.length === 0) {
-        errors.push("Lớp chưa nhập thông tin vận động viên nào để gửi.");
-      }
-
-      if (errors.length > 0) {
-        return { error: "<strong>Vui lòng kiểm tra lại các lỗi sau:</strong><ul style='margin:6px 0 0 18px;'><li>" + errors.join("</li><li>") + "</li></ul>" };
-      }
+      if (entries.length === 0) errors.push("Chưa có học sinh nào được điền trên phiếu đăng ký.");
+      if (errors.length > 0) return { error: "<b>Vui lòng kiểm tra lại:</b><br/>• " + errors.join("<br/>• ") };
 
       return {
         payload: {
           lop,
           khoi,
           gvcn,
+          gvcnInfo: selectedTeacher || { hoTen: gvcn },
           biThu,
           submittedAt: new Date().toLocaleString("vi-VN"),
           entries
@@ -654,54 +1468,51 @@
       };
     }
 
-    async function submitRegistration() {
+    async function submitForm() {
       hideAlert();
-      const result = validateAndBuildPayload();
-      if (result.error) {
-        showAlert(result.error, "error");
+      const res = collectAndValidate();
+      if (res.error) {
+        showAlert(res.error, "err");
         return;
       }
 
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("DAN_URL_WEB_APP")) {
-        showAlert(
-          "✅ <b>Kiểm tra dữ liệu hợp lệ (100% đúng điều lệ)!</b><br/>" +
-          "Hệ thống đã sẵn sàng gửi <b>" + result.payload.entries.length + " lượt VĐV</b> của <b>Lớp " + result.payload.lop + "</b>. " +
-          "Anh chỉ cần dán URL Web App Google Apps Script vào biến <code>APPS_SCRIPT_URL</code> trong file <code>index.html</code> là dữ liệu sẽ tự động ghi thẳng vào Google Sheets.",
-          "success"
-        );
-        return;
-      }
-
-      const btn = document.getElementById("submitBtn");
+      const btn = document.getElementById("btnSubmit");
       btn.disabled = true;
-      btn.textContent = "⏳ Đang gửi dữ liệu...";
+      btn.textContent = "⏳ Đang gửi...";
 
       try {
         await fetch(APPS_SCRIPT_URL, {
           method: "POST",
           mode: "no-cors",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(result.payload)
+          body: JSON.stringify(res.payload)
         });
         showAlert(
-          `🎉 <b>Đăng ký thành công cho Lớp ${result.payload.lop}!</b><br/>` +
-          `Đã ghi nhận <b>${result.payload.entries.length} lượt đăng ký</b> lên hệ thống Đoàn trường. Anh/chị có thể bấm nút <b>"In phiếu nộp Đoàn trường"</b> để ký xác nhận nộp bản cứng.`,
-          "success"
+          `✅ <b>Đã gửi đăng ký thành công cho Lớp ${res.payload.lop}!</b> Ghi nhận <b>${res.payload.entries.length} lượt</b>. Anh/chị có thể bấm <b>"🖨️ Xuất phiếu in A4"</b> để in bản ký xác nhận.`,
+          "ok"
         );
       } catch (err) {
-        showAlert("❌ Có lỗi kết nối mạng khi gửi dữ liệu. Vui lòng thử lại sau ít giây.", "error");
+        showAlert("❌ Lỗi kết nối khi gửi dữ liệu. Vui lòng thử lại.", "err");
       } finally {
         btn.disabled = false;
-        btn.textContent = "📤 Gửi đăng ký trực tuyến";
+        btn.textContent = "📤 Gửi đăng ký";
       }
     }
 
-    function resetForm() {
-      if (!confirm("Bạn có chắc muốn xóa toàn bộ thông tin đang nhập trên biểu mẫu?")) return;
-      document.querySelectorAll("input[type='text']").forEach(el => el.value = "");
-      document.querySelectorAll("select").forEach(el => {
+    function clearInputsOnly() {
+      document.querySelectorAll("#tabForm input").forEach(el => {
+        if (el.type !== "button") el.value = "";
+      });
+      document.querySelectorAll("#tabForm select").forEach(el => {
         if (el.id !== "lopSelect") el.selectedIndex = 0;
       });
+      document.getElementById("gvcnMeta").textContent = "";
+      selectedTeacher = null;
+    }
+
+    function resetAll() {
+      if (!confirm("Xóa toàn bộ nội dung đang nhập trên phiếu?")) return;
+      clearInputsOnly();
       hideAlert();
     }
   </script>
