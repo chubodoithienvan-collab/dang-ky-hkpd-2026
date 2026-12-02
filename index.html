@@ -821,163 +821,9 @@
       .sign-title { font-size: 12pt !important; }
       .sign-sub { font-size: 11pt !important; margin-bottom: 38px !important; }
     }
-  
-    /* Màn hình đăng nhập mật khẩu */
-    .login-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: linear-gradient(135deg, #0f2342 0%, #1b365d 55%, #2c5282 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    }
-    .login-card {
-      width: 100%;
-      max-width: 410px;
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 26px 22px 24px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
-      border: 1px solid #e2e8f0;
-    }
-    .login-org {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--navy-light);
-      text-align: center;
-      margin-bottom: 6px;
-    }
-    .login-title {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--navy);
-      text-align: center;
-      margin: 0 0 4px;
-    }
-    .login-sub {
-      font-size: 13px;
-      color: var(--muted);
-      text-align: center;
-      margin: 0 0 18px;
-    }
-    .login-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #1e293b;
-      margin-bottom: 6px;
-    }
-    .login-input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-    .login-input {
-      width: 100%;
-      padding: 11px 44px 11px 12px;
-      border: 1.5px solid #94a3b8;
-      border-radius: 8px;
-      font-size: 15.5px;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-    }
-    .login-input:focus {
-      outline: none;
-      border-color: var(--navy);
-      box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.16);
-    }
-    .toggle-pass-btn {
-      position: absolute;
-      right: 8px;
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      font-size: 16px;
-      padding: 4px 6px;
-      color: var(--muted);
-    }
-    .login-error {
-      margin-top: 10px;
-      padding: 8px 10px;
-      border-radius: 7px;
-      background: #fee2e2;
-      color: #991b1b;
-      font-size: 12.5px;
-      font-weight: 600;
-      display: none;
-    }
-    .login-btn {
-      width: 100%;
-      margin-top: 16px;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      background: var(--navy);
-      color: #ffffff;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .login-btn:hover { background: var(--navy-light); }
-    .login-hint {
-      margin-top: 12px;
-      font-size: 12px;
-      color: var(--muted);
-      text-align: center;
-    }
-    .lock-banner {
-      max-width: 960px;
-      margin: 12px auto 0;
-      padding: 12px 16px;
-      border-radius: 8px;
-      background: #fef2f2;
-      border: 1.5px solid #ef4444;
-      color: #991b1b;
-      font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      font-size: 13.5px;
-      font-weight: 700;
-      display: none;
-    }
-
   </style>
 </head>
 <body>
-
-  <!-- MÀN HÌNH ĐĂNG NHẬP MẬT KHẨU -->
-  <div id="loginOverlay" class="login-overlay">
-    <div class="login-card">
-      <div class="login-org">Trường THPT Phạm Ngũ Lão – Hải Phòng</div>
-      <h2 class="login-title">Cổng Đăng Ký HKPĐ & QP-AN</h2>
-      <p class="login-sub">Năm học 2026 – 2027 • Hạn nộp: 08h00 ngày 07/12/2026</p>
-
-      <form onsubmit="handleLogin(event)">
-        <label class="login-label" for="passInput">Mật khẩu truy cập hệ thống</label>
-        <div class="login-input-wrap">
-          <input
-            type="password"
-            id="passInput"
-            class="login-input"
-            placeholder="Nhập mật khẩu đăng ký..."
-            autocomplete="current-password"
-            required
-          />
-          <button type="button" class="toggle-pass-btn" onclick="togglePassVisibility()" title="Hiện/ẩn mật khẩu">👁️</button>
-        </div>
-        <div id="loginError" class="login-error">Mật khẩu không chính xác. Vui lòng thử lại!</div>
-        <button type="submit" class="login-btn">🔐 Đăng nhập hệ thống</button>
-      </form>
-      <div class="login-hint">Dành cho GVCN và BCH Chi đoàn 39 lớp</div>
-    </div>
-  </div>
-
-  <div id="lockBanner" class="lock-banner">
-    🔒 ĐÃ HẾT HẠN NỘP ĐĂNG KÝ (Hạn chót: 08h00 ngày 07/12/2026). Hệ thống đã khóa gửi/cập nhật bài nộp mới; anh/chị vẫn có thể xem danh sách và xuất phiếu in A4.
-  </div>
-
   <!-- MÀN HÌNH ĐĂNG NHẬP MẬT KHẨU -->
   <div id="loginOverlay" class="login-overlay">
     <div class="login-card">
@@ -1249,12 +1095,13 @@
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpwuUJowYPVgFE6rr4TofpZtpmEPkw8HQWPHfj46F8DuSGmiLcOJBWQqu9K6499sju/exec";
     const ACCESS_PASSWORD = "gvcn@pnl";
-    // Hạn chót nộp đăng ký: 08h00 ngày 07/12/2026 (múi giờ Việt Nam +07:00)
     const DEADLINE_MS = new Date("2026-12-07T08:00:00+07:00").getTime();
 
-    
-    const ACCESS_PASSWORD = "gvcn@pnl";
-    const DEADLINE_MS = new Date("2026-12-07T08:00:00+07:00").getTime();
+    let STUDENTS = [];
+    let TEACHERS = [];
+    let ALL_REGISTRATIONS = [];
+    let CLASS_STATUS_MAP = {};
+    let selectedTeacher = null;
     let isDeadlineExpired = false;
 
     function checkSessionAuth() {
@@ -1268,7 +1115,7 @@
 
     function handleLogin(e) {
       e.preventDefault();
-      const val = document.getElementById("passInput").value;
+      const val = document.getElementById("passInput").value.trim();
       const errEl = document.getElementById("loginError");
       if (val === ACCESS_PASSWORD) {
         errEl.style.display = "none";
@@ -1304,68 +1151,11 @@
     evaluateDeadlineLock(false);
     setInterval(() => evaluateDeadlineLock(false), 30000);
 
-    let STUDENTS = [];
-    let TEACHERS = [];
-    let ALL_REGISTRATIONS = [];
-    let CLASS_STATUS_MAP = {};
-    let selectedTeacher = null;
-    let isDeadlineExpired = false;
-
     const ALL_39_CLASSES = [
       ...Array.from({ length: 14 }, (_, i) => ({ lop: `10C${i + 1}`, khoi: "Khối 10" })),
       ...Array.from({ length: 13 }, (_, i) => ({ lop: `11B${i + 1}`, khoi: "Khối 11" })),
       ...Array.from({ length: 12 }, (_, i) => ({ lop: `12A${i + 1}`, khoi: "Khối 12" }))
     ];
-
-    // Xử lý đăng nhập mật khẩu
-    function checkSessionAuth() {
-      try {
-        if (sessionStorage.getItem("pnl_hkpd_auth_ok") === "1") {
-          document.getElementById("loginOverlay").classList.add("hidden");
-        }
-      } catch (e) {}
-    }
-    checkSessionAuth();
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const val = document.getElementById("passInput").value;
-      const errEl = document.getElementById("loginError");
-      if (val === ACCESS_PASSWORD) {
-        errEl.style.display = "none";
-        try { sessionStorage.setItem("pnl_hkpd_auth_ok", "1"); } catch (err) {}
-        document.getElementById("loginOverlay").classList.add("hidden");
-      } else {
-        errEl.style.display = "block";
-        document.getElementById("passInput").focus();
-      }
-    }
-
-    function togglePassVisibility() {
-      const inp = document.getElementById("passInput");
-      inp.type = inp.type === "password" ? "text" : "password";
-    }
-
-    // Kiểm tra khóa hạn nộp 08h00 ngày 07/12/2026
-    function evaluateDeadlineLock(serverLockedFlag) {
-      const nowMs = Date.now();
-      isDeadlineExpired = Boolean(serverLockedFlag) || (nowMs > DEADLINE_MS);
-      const banner = document.getElementById("lockBanner");
-      const btnSub = document.getElementById("btnSubmit");
-      const btnSubMob = document.getElementById("btnSubmitMobile");
-
-      if (isDeadlineExpired) {
-        banner.style.display = "block";
-        if (btnSub) { btnSub.disabled = true; btnSub.textContent = "🔒 Đã khóa nộp"; }
-        if (btnSubMob) { btnSubMob.disabled = true; btnSubMob.textContent = "🔒 Đã khóa nộp"; }
-      } else {
-        banner.style.display = "none";
-        if (btnSub) { btnSub.disabled = false; btnSub.textContent = "📤 Gửi đăng ký"; }
-        if (btnSubMob) { btnSubMob.disabled = false; btnSubMob.textContent = "📤 Gửi đăng ký"; }
-      }
-    }
-    evaluateDeadlineLock(false);
-    setInterval(() => evaluateDeadlineLock(false), 30000);
 
     function removeDiacritics(str) {
       return (str || "")
@@ -1673,7 +1463,6 @@
         if (res.ok) {
           const json = await res.json();
           if (json.status === "ok" && Array.isArray(json.students)) {
-            if (typeof json.locked === 'boolean') evaluateDeadlineLock(json.locked);
             if (typeof json.locked === "boolean") evaluateDeadlineLock(json.locked);
             hydrateSchoolLists(json.students, json.teachers || []);
             try {
@@ -2212,11 +2001,6 @@
 
     async function submitForm() {
       hideAlert();
-      evaluateDeadlineLock(false);
-      if (isDeadlineExpired) {
-        showAlert('🔒 Đã hết hạn nộp đăng ký (hạn chót <b>08h00 ngày 07/12/2026</b>). Hệ thống đã khóa nhận bài nộp mới.', 'err');
-        return;
-      }
       evaluateDeadlineLock(false);
       if (isDeadlineExpired) {
         showAlert("🔒 Đã hết hạn nộp đăng ký (hạn chót <b>08h00 ngày 07/12/2026</b>). Hệ thống đã khóa nhận bài nộp mới.", "err");
