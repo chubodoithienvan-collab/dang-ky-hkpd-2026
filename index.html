@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>Cổng Đăng Ký & Theo Dõi HKPĐ – Hội Thao QP-AN 2026 - 2027</title>
   <style>
     :root {
@@ -29,6 +29,7 @@
       font-family: "Times New Roman", Times, serif;
       font-size: 15px;
       line-height: 1.4;
+      padding-bottom: 74px;
     }
 
     /* Thanh điều hướng & Tabs */
@@ -44,12 +45,12 @@
     .topbar-inner {
       max-width: 1000px;
       margin: 0 auto;
-      padding: 10px 16px;
+      padding: 10px 14px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
     .brand {
       font-size: 14px;
@@ -59,15 +60,15 @@
     .nav-tabs {
       display: flex;
       gap: 6px;
-      background: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.14);
       padding: 4px;
       border-radius: 8px;
     }
     .tab-btn {
       border: none;
       background: transparent;
-      color: rgba(255,255,255,0.85);
-      padding: 7px 14px;
+      color: rgba(255,255,255,0.88);
+      padding: 7px 13px;
       border-radius: 6px;
       font-size: 13px;
       font-weight: 700;
@@ -86,9 +87,9 @@
     }
     .btn {
       border: none;
-      border-radius: 6px;
-      padding: 8px 14px;
-      font-size: 13px;
+      border-radius: 7px;
+      padding: 9px 14px;
+      font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
@@ -103,9 +104,38 @@
     .btn-refresh:hover { background: #d97706; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
+    /* Thanh công cụ nổi cố định dưới đáy màn hình điện thoại */
+    .mobile-bottom-bar {
+      display: none;
+    }
+    @media (max-width: 720px) {
+      .topbar .actions#formActions { display: none !important; }
+      .mobile-bottom-bar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 70;
+        background: #ffffff;
+        border-top: 1px solid #cbd5e1;
+        padding: 8px 10px;
+        gap: 8px;
+        box-shadow: 0 -3px 12px rgba(0,0,0,0.12);
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      }
+      .mobile-bottom-bar .btn {
+        flex: 1;
+        padding: 11px 8px;
+        font-size: 13.5px;
+        text-align: center;
+      }
+      .mobile-bottom-bar .btn-reset { flex: 0.65; }
+    }
+
     .alert-box {
       max-width: 960px;
-      margin: 14px auto 0;
+      margin: 12px auto 0;
       padding: 11px 15px;
       border-radius: 8px;
       font-size: 13.5px;
@@ -118,14 +148,11 @@
     /* Trang A4 Phiếu Đăng Ký */
     .page {
       max-width: 960px;
-      margin: 18px auto 40px;
+      margin: 18px auto 30px;
       background: var(--paper);
       padding: 28px 36px 38px;
       box-shadow: 0 4px 18px rgba(0,0,0,0.08);
       border: 1px solid #d1d5db;
-    }
-    @media (max-width: 720px) {
-      .page { padding: 16px 12px 28px; margin: 10px auto 30px; }
     }
 
     /* Quốc hiệu - Tiêu ngữ chuẩn văn bản Đoàn */
@@ -135,9 +162,6 @@
       gap: 12px;
       text-align: center;
       margin-bottom: 14px;
-    }
-    @media (max-width: 640px) {
-      .doc-header { grid-template-columns: 1fr; gap: 12px; }
     }
     .hdr-col p { margin: 1px 0; }
     .hdr-org-sub { font-size: 13.5px; text-transform: uppercase; }
@@ -174,19 +198,31 @@
       justify-content: center;
       background: #f8fafc;
       border: 1px solid var(--soft-line);
-      padding: 5px 14px;
-      border-radius: 6px;
+      padding: 7px 14px;
+      border-radius: 8px;
     }
     .class-bar label { font-weight: bold; font-size: 15px; }
     .class-bar select {
       font-family: "Times New Roman", Times, serif;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: bold;
-      padding: 3px 10px;
-      border: 1px solid var(--line);
-      border-radius: 4px;
+      padding: 5px 12px;
+      border: 1.5px solid var(--navy);
+      border-radius: 6px;
       background: #fff;
+      color: var(--navy);
     }
+    .sync-pill {
+      font-size: 12px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+    .sync-pill.err { background: #fee2e2; color: #991b1b; }
+    .sync-pill.ok { background: #dcfce7; color: #166534; }
     .print-class-title {
       display: none;
       font-size: 15.5px;
@@ -195,24 +231,39 @@
     }
 
     .section-heading {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: bold;
-      margin: 14px 0 6px;
+      margin: 16px 0 8px;
       color: var(--ink);
     }
     .rule-note {
       background: var(--warn-bg);
       border-left: 3.5px solid var(--accent);
-      padding: 7px 11px;
+      padding: 8px 12px;
       font-size: 13px;
       margin-bottom: 10px;
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      border-radius: 0 6px 6px 0;
+    }
+    .live-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 12px;
+      margin-bottom: 12px;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 12.5px;
     }
 
     table.form-tbl {
       width: 100%;
       border-collapse: collapse;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     table.form-tbl th,
     table.form-tbl td {
@@ -241,8 +292,8 @@
       border-bottom: 1px dotted #6b7280;
       background: transparent;
       font-family: "Times New Roman", Times, serif;
-      font-size: 14.5px;
-      padding: 2px 4px;
+      font-size: 15px;
+      padding: 3px 5px;
       color: var(--ink);
     }
     .hs-input:focus {
@@ -255,8 +306,8 @@
       border: 1px solid transparent;
       background: transparent;
       font-family: "Times New Roman", Times, serif;
-      font-size: 14px;
-      padding: 2px 3px;
+      font-size: 14.5px;
+      padding: 3px 4px;
       color: var(--ink);
     }
     .dob-input { text-align: center; }
@@ -265,36 +316,44 @@
       outline: none;
       background: #eff6ff;
       border: 1px solid #93c5fd;
-      border-radius: 3px;
+      border-radius: 4px;
     }
 
     .dropdown-list {
       position: absolute;
       left: 0;
       right: 0;
-      top: 100%;
+      top: calc(100% + 2px);
       background: #ffffff;
-      border: 1px solid var(--navy-light);
-      border-radius: 6px;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.16);
-      max-height: 210px;
+      border: 1.5px solid var(--navy-light);
+      border-radius: 8px;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      max-height: 240px;
       overflow-y: auto;
-      z-index: 30;
+      z-index: 80;
       display: none;
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
     }
     .dropdown-item {
-      padding: 7px 10px;
+      padding: 10px 12px;
       cursor: pointer;
       border-bottom: 1px solid #f1f5f9;
-      font-size: 13px;
+      font-size: 14px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
     }
-    .dropdown-item:hover { background: #dbeafe; }
-    .dropdown-meta { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+    .dropdown-item:hover, .dropdown-item.active {
+      background: #dbeafe;
+    }
+    .dropdown-meta { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .dropdown-empty {
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #64748b;
+      font-style: italic;
+    }
 
     .print-footer-note {
       font-size: 13px;
@@ -307,24 +366,21 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
-      margin-top: 16px;
+      margin-top: 18px;
       text-align: center;
-    }
-    @media (max-width: 640px) {
-      .sign-grid { grid-template-columns: 1fr; gap: 24px; }
     }
     .sign-title { font-weight: bold; font-size: 14.5px; text-transform: uppercase; margin: 0; }
     .sign-sub { font-style: italic; font-size: 13.5px; margin: 2px 0 42px; }
-    .teacher-picker { max-width: 280px; margin: 0 auto; position: relative; }
+    .teacher-picker { max-width: 300px; margin: 0 auto; position: relative; }
     .teacher-input {
       width: 100%;
       text-align: center;
       font-family: "Times New Roman", Times, serif;
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: bold;
       border: none;
       border-bottom: 1px dashed #6b7280;
-      padding: 3px 6px;
+      padding: 4px 6px;
       background: transparent;
     }
     .teacher-input:focus {
@@ -338,6 +394,126 @@
       font-size: 12px;
       color: var(--muted);
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    /* ===================================================================== */
+    /* TỐI ƯU HIỂN THỊ TRÊN ĐIỆN THOẠI (CHUYỂN BẢNG HẸP THÀNH THẺ RỘNG RÃI) */
+    /* ===================================================================== */
+    @media screen and (max-width: 720px) {
+      .page {
+        padding: 14px 12px 24px;
+        margin: 8px 6px 20px;
+        border-radius: 10px;
+      }
+      .doc-header {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .doc-title { font-size: 16px; }
+      .doc-subtitle { font-size: 13.5px; }
+      .class-bar { width: 100%; justify-content: space-between; }
+      .class-bar select { flex: 1; min-width: 130px; font-size: 16px; }
+
+      /* Ẩn tiêu đề cột ngang của bảng trên màn hình điện thoại */
+      table.form-tbl thead { display: none; }
+      table.form-tbl, table.form-tbl tbody { display: block; width: 100%; }
+
+      /* Mỗi dòng VĐV biến thành 1 thẻ Card rộng rãi, dễ bấm bằng 1 ngón tay */
+      table.form-tbl tr {
+        display: grid;
+        grid-template-columns: 1fr 96px;
+        grid-template-areas:
+          "header header"
+          "name name"
+          "dob gt"
+          "note note";
+        gap: 7px 8px;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 10px;
+        padding: 10px 10px 11px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+      }
+      table.form-tbl td {
+        display: block;
+        width: 100% !important;
+        border: none !important;
+        padding: 0 !important;
+        text-align: left !important;
+      }
+
+      table.form-tbl td.c-stt,
+      table.form-tbl td.c-mon,
+      table.form-tbl td.c-nd {
+        display: none !important;
+      }
+
+      /* Badge tiêu đề môn & nội dung thi ở đầu mỗi thẻ */
+      table.form-tbl tr::before {
+        content: attr(data-mobile-label);
+        grid-area: header;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        font-size: 12.5px;
+        font-weight: 700;
+        color: var(--navy);
+        background: #e0e7ff;
+        padding: 4px 9px;
+        border-radius: 6px;
+        display: block;
+      }
+
+      /* Ô Họ tên chiếm trọn 100% chiều rộng thẻ, chữ to 16px chống zoom tự động */
+      table.form-tbl td.c-name { grid-area: name; }
+      .hs-input {
+        font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
+        font-size: 16px !important;
+        font-weight: 600;
+        background: #ffffff !important;
+        border: 1.5px solid #94a3b8 !important;
+        border-radius: 8px !important;
+        padding: 9px 11px !important;
+        color: #0f172a !important;
+      }
+      .hs-input:focus {
+        border-color: var(--navy) !important;
+        box-shadow: 0 0 0 3px rgba(27, 54, 93, 0.14);
+      }
+
+      /* Ô Ngày sinh & Giới tính nằm gọn hàng thứ 2 bên dưới */
+      table.form-tbl td.c-dob { grid-area: dob; }
+      table.form-tbl td.c-gt { grid-area: gt; }
+      table.form-tbl td.c-note { grid-area: note; }
+
+      .dob-input, .gt-select, .note-input {
+        font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
+        font-size: 14.5px !important;
+        background: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 7px !important;
+        padding: 7px 8px !important;
+        height: 36px;
+      }
+      table.form-tbl td.c-note:empty { display: none !important; }
+
+      .sign-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        background: #f8fafc;
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid #cbd5e1;
+      }
+      .sign-sub { margin: 2px 0 14px; }
+      .teacher-input {
+        font-family: "Segoe UI", Roboto, Arial, sans-serif !important;
+        font-size: 15.5px !important;
+        background: #fff !important;
+        border: 1px solid #94a3b8 !important;
+        border-radius: 8px !important;
+        padding: 8px 10px !important;
+      }
     }
 
     /* TAB 2: THEO DÕI CÁC LỚP ĐĂNG KÝ */
@@ -474,7 +650,7 @@
 
     .hidden { display: none !important; }
 
-    /* CHẾ ĐỘ XUẤT PHIẾU IN CHUẨN A4 */
+    /* CHẾ ĐỘ XUẤT PHIẾU IN CHUẨN A4 (LUÔN IN DẠNG BẢNG HÀNH CHÍNH KỂ CẢ KHI BẤM TỪ ĐIỆN THOẠI) */
     @page {
       size: A4 portrait;
       margin: 12mm 14mm 12mm 16mm;
@@ -485,8 +661,9 @@
         font-family: "Times New Roman", Times, serif !important;
         font-size: 12pt !important;
         line-height: 1.25 !important;
+        padding-bottom: 0 !important;
       }
-      .topbar, .alert-box, .rule-note, .dropdown-list, .teacher-info-tag, .class-bar, #tabMonitor {
+      .topbar, .mobile-bottom-bar, .alert-box, .rule-note, .live-summary-bar, .dropdown-list, .teacher-info-tag, .class-bar, #tabMonitor {
         display: none !important;
       }
       #tabForm { display: block !important; }
@@ -500,6 +677,7 @@
         width: 100% !important;
       }
       .doc-header {
+        display: grid !important;
         grid-template-columns: 1fr 1.1fr !important;
         margin-bottom: 8px !important;
       }
@@ -509,24 +687,50 @@
       .doc-title { font-size: 14pt !important; }
       .doc-subtitle { font-size: 12pt !important; margin-bottom: 2px !important; }
       .section-heading { font-size: 12pt !important; margin: 8px 0 4px !important; }
-      table.form-tbl { margin-bottom: 6px !important; }
+
+      table.form-tbl { display: table !important; width: 100% !important; margin-bottom: 6px !important; }
+      table.form-tbl thead { display: table-header-group !important; }
+      table.form-tbl tbody { display: table-row-group !important; }
+      table.form-tbl tr {
+        display: table-row !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      table.form-tbl tr::before { display: none !important; }
       table.form-tbl th, table.form-tbl td {
+        display: table-cell !important;
         padding: 3px 5px !important;
         font-size: 11.5pt !important;
         border: 1px solid #000 !important;
       }
+      table.form-tbl td.c-stt { width: 42px !important; text-align: center !important; }
+      table.form-tbl td.c-mon {{ width: 105px !important; text-align: center !important; }}
+      table.form-tbl td.c-nd { width: 175px !important; }
+      table.form-tbl td.c-dob { width: 108px !important; text-align: center !important; }
+      table.form-tbl td.c-gt { width: 84px !important; text-align: center !important; }
+      table.form-tbl td.c-note { width: 155px !important; }
       table.form-tbl th { background: #f2f2f2 !important; -webkit-print-color-adjust: exact; }
+
       .hs-input, .dob-input, .gt-select, .note-input, .teacher-input {
         border: none !important;
         background: transparent !important;
+        font-family: "Times New Roman", Times, serif !important;
         font-size: 11.5pt !important;
         padding: 0 2px !important;
+        height: auto !important;
         color: #000 !important;
         appearance: none !important;
         -webkit-appearance: none !important;
       }
       .sign-grid {
+        display: grid !important;
         grid-template-columns: 1fr 1fr !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 0 !important;
         margin-top: 10px !important;
         page-break-inside: avoid;
       }
@@ -543,7 +747,7 @@
 
       <div class="nav-tabs">
         <button type="button" id="btnTabForm" class="tab-btn active" onclick="switchTab('form')">📝 Phiếu đăng ký</button>
-        <button type="button" id="btnTabMonitor" class="tab-btn" onclick="switchTab('monitor')">📊 Xem các lớp đăng ký</button>
+        <button type="button" id="btnTabMonitor" class="tab-btn" onclick="switchTab('monitor')">📊 Xem các lớp ĐK</button>
       </div>
 
       <div class="actions" id="formActions">
@@ -553,7 +757,7 @@
       </div>
 
       <div class="actions hidden" id="monitorActions">
-        <button type="button" class="btn btn-refresh" onclick="loadRegistrations(true)">🔄 Tải mới dữ liệu</button>
+        <button type="button" class="btn btn-refresh" onclick="loadRegistrations(true)">🔄 Tải mới</button>
       </div>
     </div>
   </div>
@@ -587,13 +791,18 @@
           <select id="lopSelect" onchange="onLopChange()">
             <option value="">-- Chọn lớp (39 lớp) --</option>
           </select>
-          <span id="dataStatus" style="font-size:12.5px; color:#4b5563; font-family:'Segoe UI',sans-serif;"></span>
+          <span id="dataStatus" class="sync-pill">⏳ Đang kết nối dữ liệu HS & GV...</span>
         </div>
         <div id="printClassTitle" class="print-class-title">Lớp: ………………</div>
       </div>
 
       <div class="rule-note">
-        <b>Hướng dẫn:</b> Chọn <b>Lớp</b> để tự động điền <b>GVCN</b> và bật gợi ý danh sách học sinh của lớp (gõ không dấu như <code>vu truong an</code> để tự điền <b>Họ tên + Ngày sinh</b>). Bấm <b>"Xuất phiếu in A4"</b> để in bản chuẩn nộp Đoàn trường.
+        <b>Hướng dẫn nhập nhanh:</b> Chọn <b>Lớp</b> để tự điền <b>GVCN</b> và lọc sẵn danh sách học sinh của lớp. Chạm vào ô họ tên, gõ <b>tên không dấu</b> (VD: <code>vu truong an</code>) và chạm chọn học sinh để tự điền <b>Họ tên + Ngày sinh</b>.
+      </div>
+
+      <div class="live-summary-bar" id="liveSummaryBar">
+        <span id="classPoolInfo">📌 Chưa chọn lớp (Gợi ý tìm trên toàn trường)</span>
+        <span id="liveCheckStatus" style="font-weight:600; color:#1e40af;">Đã điền: 0 lượt VĐV</span>
       </div>
 
       <!-- 1. HỘI KHỎE PHÙ ĐỔNG -->
@@ -604,7 +813,7 @@
             <th style="width:42px;">TT</th>
             <th style="width:105px;">Môn thi</th>
             <th style="width:175px;">Nội dung thi</th>
-            <th>Họ và tên học sinh</th>
+            <th>Họ và tên học sinh (gõ không dấu gợi ý)</th>
             <th style="width:108px;">Ngày sinh</th>
             <th style="width:84px;">Giới tính</th>
           </tr>
@@ -617,14 +826,14 @@
 
       <!-- Khối 10: Điều lệnh đội ngũ (10 HS) -->
       <div id="qpanBoxK10">
-        <div style="font-weight:bold; font-style:italic; margin-bottom:4px;">
+        <div style="font-weight:bold; font-style:italic; margin-bottom:6px;">
           Điều lệnh đội ngũ từng người không súng và đội ngũ tiểu đội (10 học sinh)
         </div>
         <table class="form-tbl">
           <thead>
             <tr>
               <th style="width:42px;">TT</th>
-              <th>Họ và tên học sinh</th>
+              <th>Họ và tên học sinh (gõ không dấu gợi ý)</th>
               <th style="width:108px;">Ngày sinh</th>
               <th style="width:84px;">Giới tính</th>
               <th style="width:155px;">Ghi chú</th>
@@ -636,13 +845,13 @@
 
       <!-- Khối 11 & Khối 12: 05 HS (ít nhất 01 nữ) -->
       <div id="qpanBoxK11_12" class="hidden">
-        <div id="qpanSubTitle11_12" style="font-weight:bold; font-style:italic; margin-bottom:4px;"></div>
+        <div id="qpanSubTitle11_12" style="font-weight:bold; font-style:italic; margin-bottom:6px;"></div>
         <table class="form-tbl">
           <thead>
             <tr>
               <th style="width:42px;">TT</th>
               <th style="width:84px;">Giới tính</th>
-              <th>Họ và tên học sinh</th>
+              <th>Họ và tên học sinh (gõ không dấu gợi ý)</th>
               <th style="width:108px;">Ngày sinh</th>
               <th style="width:155px;">Ghi chú</th>
             </tr>
@@ -665,10 +874,8 @@
               type="text"
               id="gvcnName"
               class="teacher-input"
-              placeholder="Gõ tên GV gợi ý..."
+              placeholder="Gõ tên GV không dấu gợi ý..."
               autocomplete="off"
-              oninput="showTeacherSuggestions(this.value)"
-              onfocus="showTeacherSuggestions(this.value)"
             />
             <div id="teacherDropdown" class="dropdown-list"></div>
             <span id="gvcnMeta" class="teacher-info-tag"></span>
@@ -685,11 +892,19 @@
               class="teacher-input"
               placeholder="Ghi rõ họ tên Bí thư..."
               autocomplete="off"
+              oninput="saveDraftToLocal()"
             />
             <span class="teacher-info-tag">Bí thư Chi đoàn xác nhận</span>
           </div>
         </div>
       </div>
+    </div>
+
+    <!-- THANH CÔNG CỤ CỐ ĐỊNH DƯỚI ĐÁY CHO ĐIỆN THOẠI -->
+    <div class="mobile-bottom-bar" id="mobileBottomBar">
+      <button type="button" class="btn btn-reset" onclick="resetAll()">Xóa</button>
+      <button type="button" class="btn btn-print" onclick="printOfficialForm()">🖨️ In A4</button>
+      <button type="button" id="btnSubmitMobile" class="btn btn-send" onclick="submitForm()">📤 Gửi đăng ký</button>
     </div>
   </div>
 
@@ -698,7 +913,6 @@
   <!-- ===================================================================== -->
   <div id="tabMonitor" class="hidden">
     <div class="monitor-wrap">
-      <!-- Thống kê tổng quan -->
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-lbl">Tổng số chi đoàn / lớp</div>
@@ -718,7 +932,6 @@
         </div>
       </div>
 
-      <!-- Lưới trạng thái 39 lớp (Bấm vào từng lớp để xem hoặc nạp lên phiếu in) -->
       <div class="monitor-card">
         <div class="monitor-hdr">
           <h2>1. Tiến độ nộp đăng ký 39 lớp (Bấm vào ô lớp để xem chi tiết & in phiếu)</h2>
@@ -739,7 +952,6 @@
         <div id="classGrid39" class="class-grid-39"></div>
       </div>
 
-      <!-- Bảng chi tiết VĐV đã đăng ký -->
       <div class="monitor-card">
         <div class="monitor-hdr">
           <h2 id="detailTableTitle">2. Danh sách chi tiết vận động viên đã đăng ký</h2>
@@ -750,7 +962,7 @@
             <select id="filterDetailEvent" onchange="renderDetailTable()">
               <option value="ALL">-- Tất cả nội dung thi --</option>
             </select>
-            <input type="text" id="filterDetailSearch" placeholder="Tìm tên học sinh..." oninput="renderDetailTable()" />
+            <input type="text" id="filterDetailSearch" placeholder="Tìm tên học sinh không dấu..." oninput="renderDetailTable()" />
           </div>
         </div>
         <div style="overflow-x:auto;">
@@ -800,6 +1012,10 @@
         .trim();
     }
 
+    function normalizeClassCode(str) {
+      return (str || "").toString().trim().toUpperCase().replace(/\s+/g, "");
+    }
+
     // Khởi tạo dropdown 39 lớp ở cả 2 tab
     const lopSelect = document.getElementById("lopSelect");
     const filterDetailLop = document.getElementById("filterDetailLop");
@@ -827,21 +1043,22 @@
 
     // Dựng bảng 1. Hội khỏe Phù Đổng
     const hkpdRowsSpec = [
-      { tt: "1", mon: "Điền kinh", rowspanMon: 4, nd: "100m (Nam)", genderHint: "Nam", idPrefix: "dk_100_nam", evMatch: "Điền kinh - 100m Nam" },
-      { tt: "2", mon: null, nd: "1500m (Nam)", genderHint: "Nam", idPrefix: "dk_1500_nam", evMatch: "Điền kinh - 1500m Nam" },
-      { tt: "3", mon: null, nd: "100m (Nữ)", genderHint: "Nữ", idPrefix: "dk_100_nu", evMatch: "Điền kinh - 100m Nữ" },
-      { tt: "4", mon: null, nd: "800m (Nữ)", genderHint: "Nữ", idPrefix: "dk_800_nu", evMatch: "Điền kinh - 800m Nữ" },
-      { tt: "5", mon: "Cầu lông", rowspanMon: 4, nd: "Đôi nam", rowspanNd: 2, genderHint: "Nam", idPrefix: "cl_nam_1", prefixLabel: "1. ", evMatch: "Cầu lông - Đôi nam" },
-      { tt: "6", mon: null, nd: null, genderHint: "Nam", idPrefix: "cl_nam_2", prefixLabel: "2. ", evMatch: "Cầu lông - Đôi nam" },
-      { tt: "7", mon: null, nd: "Đôi nữ", rowspanNd: 2, genderHint: "Nữ", idPrefix: "cl_nu_1", prefixLabel: "1. ", evMatch: "Cầu lông - Đôi nữ" },
-      { tt: "8", mon: null, nd: null, genderHint: "Nữ", idPrefix: "cl_nu_2", prefixLabel: "2. ", evMatch: "Cầu lông - Đôi nữ" },
-      { tt: "9", mon: "Cờ vua", rowspanMon: 2, nd: "Cá nhân nam", genderHint: "Nam", idPrefix: "cv_nam", evMatch: "Cờ vua - Cá nhân nam" },
-      { tt: "10", mon: null, nd: "Cá nhân nữ", genderHint: "Nữ", idPrefix: "cv_nu", evMatch: "Cờ vua - Cá nhân nữ" }
+      { tt: "1", mon: "Điền kinh", rowspanMon: 4, nd: "100m (Nam)", mobileLabel: "1. Điền kinh • Chạy 100m (Nam)", genderHint: "Nam", idPrefix: "dk_100_nam", evMatch: "Điền kinh - 100m Nam" },
+      { tt: "2", mon: null, nd: "1500m (Nam)", mobileLabel: "2. Điền kinh • Chạy 1500m (Nam)", genderHint: "Nam", idPrefix: "dk_1500_nam", evMatch: "Điền kinh - 1500m Nam" },
+      { tt: "3", mon: null, nd: "100m (Nữ)", mobileLabel: "3. Điền kinh • Chạy 100m (Nữ)", genderHint: "Nữ", idPrefix: "dk_100_nu", evMatch: "Điền kinh - 100m Nữ" },
+      { tt: "4", mon: null, nd: "800m (Nữ)", mobileLabel: "4. Điền kinh • Chạy 800m (Nữ)", genderHint: "Nữ", idPrefix: "dk_800_nu", evMatch: "Điền kinh - 800m Nữ" },
+      { tt: "5", mon: "Cầu lông", rowspanMon: 4, nd: "Đôi nam", rowspanNd: 2, mobileLabel: "5. Cầu lông • Đôi nam (VĐV 1)", genderHint: "Nam", idPrefix: "cl_nam_1", prefixLabel: "1. ", evMatch: "Cầu lông - Đôi nam" },
+      { tt: "6", mon: null, nd: null, mobileLabel: "6. Cầu lông • Đôi nam (VĐV 2)", genderHint: "Nam", idPrefix: "cl_nam_2", prefixLabel: "2. ", evMatch: "Cầu lông - Đôi nam" },
+      { tt: "7", mon: null, nd: "Đôi nữ", rowspanNd: 2, mobileLabel: "7. Cầu lông • Đôi nữ (VĐV 1)", genderHint: "Nữ", idPrefix: "cl_nu_1", prefixLabel: "1. ", evMatch: "Cầu lông - Đôi nữ" },
+      { tt: "8", mon: null, nd: null, mobileLabel: "8. Cầu lông • Đôi nữ (VĐV 2)", genderHint: "Nữ", idPrefix: "cl_nu_2", prefixLabel: "2. ", evMatch: "Cầu lông - Đôi nữ" },
+      { tt: "9", mon: "Cờ vua", rowspanMon: 2, nd: "Cá nhân nam", mobileLabel: "9. Cờ vua • Cá nhân Nam", genderHint: "Nam", idPrefix: "cv_nam", evMatch: "Cờ vua - Cá nhân nam" },
+      { tt: "10", mon: null, nd: "Cá nhân nữ", mobileLabel: "10. Cờ vua • Cá nhân Nữ", genderHint: "Nữ", idPrefix: "cv_nu", evMatch: "Cờ vua - Cá nhân nữ" }
     ];
 
     const hkpdBody = document.getElementById("hkpdBody");
     hkpdRowsSpec.forEach(item => {
       const tr = document.createElement("tr");
+      tr.setAttribute("data-mobile-label", item.mobileLabel);
       let html = `<td class="c-stt">${item.tt}</td>`;
       if (item.mon) html += `<td class="c-mon" rowspan="${item.rowspanMon}">${item.mon}</td>`;
       if (item.nd) {
@@ -849,15 +1066,15 @@
         else html += `<td class="c-nd">${item.nd}</td>`;
       }
       html += `
-        <td>
+        <td class="c-name">
           <div class="suggest-box">
-            <input type="text" class="hs-input" id="${item.idPrefix}_name" placeholder="${item.prefixLabel || ''}Gõ tên gợi ý..." autocomplete="off" />
+            <input type="text" class="hs-input" id="${item.idPrefix}_name" placeholder="${item.prefixLabel || ''}Gõ tên không dấu để chọn..." autocomplete="off" />
             <div class="dropdown-list" id="${item.idPrefix}_dd"></div>
           </div>
         </td>
-        <td class="c-dob"><input type="text" class="dob-input" id="${item.idPrefix}_dob" placeholder="dd/mm/yyyy" /></td>
+        <td class="c-dob"><input type="text" class="dob-input" id="${item.idPrefix}_dob" placeholder="Ngày sinh" oninput="saveDraftToLocal()" /></td>
         <td class="c-gt">
-          <select class="gt-select" id="${item.idPrefix}_gt">
+          <select class="gt-select" id="${item.idPrefix}_gt" onchange="updateLiveStatus(); saveDraftToLocal();">
             <option value="">--</option>
             <option value="Nam" ${item.genderHint === "Nam" ? "selected" : ""}>Nam</option>
             <option value="Nữ" ${item.genderHint === "Nữ" ? "selected" : ""}>Nữ</option>
@@ -876,17 +1093,18 @@
     const qpanK10Body = document.getElementById("qpanK10Body");
     k10Roles.forEach((role, idx) => {
       const tr = document.createElement("tr");
+      tr.setAttribute("data-mobile-label", `Vị trí ${idx + 1} • ${role}`);
       tr.innerHTML = `
         <td class="c-stt">${idx + 1}</td>
-        <td>
+        <td class="c-name">
           <div class="suggest-box">
-            <input type="text" class="hs-input" id="k10_name_${idx}" placeholder="Gõ tên gợi ý..." autocomplete="off" />
+            <input type="text" class="hs-input" id="k10_name_${idx}" placeholder="Gõ tên không dấu để chọn..." autocomplete="off" />
             <div class="dropdown-list" id="k10_dd_${idx}"></div>
           </div>
         </td>
-        <td class="c-dob"><input type="text" class="dob-input" id="k10_dob_${idx}" placeholder="dd/mm/yyyy" /></td>
+        <td class="c-dob"><input type="text" class="dob-input" id="k10_dob_${idx}" placeholder="Ngày sinh" oninput="saveDraftToLocal()" /></td>
         <td class="c-gt">
-          <select class="gt-select" id="k10_gt_${idx}">
+          <select class="gt-select" id="k10_gt_${idx}" onchange="updateLiveStatus(); saveDraftToLocal();">
             <option value="Nam">Nam</option>
             <option value="Nữ">Nữ</option>
           </select>
@@ -900,67 +1118,112 @@
     const qpanK11_12Body = document.getElementById("qpanK11_12Body");
     for (let i = 0; i < 5; i++) {
       const tr = document.createElement("tr");
+      tr.setAttribute("data-mobile-label", `Học sinh số ${i + 1}${i === 4 ? " (Đảm bảo có ít nhất 01 Nữ)" : ""}`);
       tr.innerHTML = `
         <td class="c-stt">${i + 1}</td>
         <td class="c-gt">
-          <select class="gt-select" id="k112_gt_${i}">
-            <option value="">-- Chọn --</option>
+          <select class="gt-select" id="k112_gt_${i}" onchange="updateLiveStatus(); saveDraftToLocal();">
+            <option value="">-- Giới tính --</option>
             <option value="Nam">Nam</option>
             <option value="Nữ">Nữ</option>
           </select>
         </td>
-        <td>
+        <td class="c-name">
           <div class="suggest-box">
-            <input type="text" class="hs-input" id="k112_name_${i}" placeholder="Gõ tên gợi ý..." autocomplete="off" />
+            <input type="text" class="hs-input" id="k112_name_${i}" placeholder="Gõ tên không dấu để chọn..." autocomplete="off" />
             <div class="dropdown-list" id="k112_dd_${i}"></div>
           </div>
         </td>
-        <td class="c-dob"><input type="text" class="dob-input" id="k112_dob_${i}" placeholder="dd/mm/yyyy" /></td>
-        <td class="c-note"><input type="text" class="note-input" id="k112_note_${i}" placeholder="${i === 4 ? 'Ít nhất 01 Nữ...' : ''}" /></td>
+        <td class="c-dob"><input type="text" class="dob-input" id="k112_dob_${i}" placeholder="Ngày sinh" oninput="saveDraftToLocal()" /></td>
+        <td class="c-note"><input type="text" class="note-input" id="k112_note_${i}" placeholder="Ghi chú thêm (nếu có)..." oninput="saveDraftToLocal()" /></td>
       `;
       qpanK11_12Body.appendChild(tr);
     }
 
-    // Autocomplete học sinh
+    function attachDropdownKeyboard(inputEl, dropdownEl, onSelectItem) {
+      let activeIdx = -1;
+      inputEl.addEventListener("keydown", (e) => {
+        const items = dropdownEl.querySelectorAll(".dropdown-item");
+        if (dropdownEl.style.display !== "block" || items.length === 0) return;
+
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          activeIdx = (activeIdx + 1) % items.length;
+          items.forEach((el, idx) => el.classList.toggle("active", idx === activeIdx));
+          items[activeIdx].scrollIntoView({ block: "nearest" });
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          activeIdx = (activeIdx - 1 + items.length) % items.length;
+          items.forEach((el, idx) => el.classList.toggle("active", idx === activeIdx));
+          items[activeIdx].scrollIntoView({ block: "nearest" });
+        } else if (e.key === "Enter" && activeIdx >= 0 && items[activeIdx]) {
+          e.preventDefault();
+          onSelectItem(items[activeIdx]);
+          activeIdx = -1;
+        } else if (e.key === "Escape") {
+          dropdownEl.style.display = "none";
+          activeIdx = -1;
+        }
+      });
+      inputEl.addEventListener("input", () => { activeIdx = -1; });
+    }
+
     function bindStudentAutocomplete() {
       document.querySelectorAll(".hs-input").forEach(inp => {
         const ddId = inp.id.replace("_name_", "_dd_").replace("_name", "_dd");
         const dd = document.getElementById(ddId);
         if (!dd) return;
 
-        const renderList = () => {
-          const lop = lopSelect.value;
-          const q = removeDiacritics(inp.value);
-          let pool = STUDENTS;
-          if (lop) {
-            const inClass = STUDENTS.filter(s => s.lop === lop);
-            pool = inClass.length > 0 ? inClass : STUDENTS;
-          }
-          const matches = q
-            ? pool.filter(s => removeDiacritics(s.hoTen).includes(q) || removeDiacritics(s.id || "").includes(q))
-            : pool.slice(0, 12);
+        const applyChoice = (el) => {
+          inp.value = el.getAttribute("data-name");
+          const dobEl = document.getElementById(inp.id.replace("_name", "_dob"));
+          const gtEl = document.getElementById(inp.id.replace("_name", "_gt"));
+          if (dobEl && el.getAttribute("data-dob")) dobEl.value = el.getAttribute("data-dob");
+          if (gtEl && el.getAttribute("data-gt")) gtEl.value = el.getAttribute("data-gt");
+          dd.style.display = "none";
+          updateLiveStatus();
+          saveDraftToLocal();
+        };
 
-          if (matches.length === 0) {
-            dd.style.display = "none";
+        const renderList = () => {
+          updateLiveStatus();
+          saveDraftToLocal();
+
+          if (STUDENTS.length === 0) {
+            dd.innerHTML = '<div class="dropdown-empty">Đang tải danh sách học sinh từ Google Sheets...</div>';
+            dd.style.display = "block";
             return;
           }
 
-          dd.innerHTML = matches.slice(0, 12).map(st => `
+          const lop = normalizeClassCode(lopSelect.value);
+          const q = removeDiacritics(inp.value);
+          let pool = STUDENTS;
+          if (lop) {
+            const inClass = STUDENTS.filter(s => s.lopNorm === lop);
+            pool = inClass.length > 0 ? inClass : STUDENTS;
+          }
+
+          const matches = q
+            ? pool.filter(s => s.nameNorm.includes(q) || s.idNorm.includes(q))
+            : pool.slice(0, 15);
+
+          if (matches.length === 0) {
+            dd.innerHTML = `<div class="dropdown-empty">Không tìm thấy "${inp.value}"${lop ? " trong lớp " + lop : ""}. Có thể gõ tiếp họ tên đầy đủ.</div>`;
+            dd.style.display = "block";
+            return;
+          }
+
+          dd.innerHTML = matches.slice(0, 15).map(st => `
             <div class="dropdown-item" data-name="${st.hoTen}" data-dob="${st.ngaySinh || ""}" data-gt="${st.gioiTinh || ""}">
               <span><b>${st.hoTen}</b></span>
-              <span class="dropdown-meta">${st.lop || ""} • ${st.ngaySinh || ""} ${st.gioiTinh ? "• " + st.gioiTinh : ""}</span>
+              <span class="dropdown-meta">${st.lop} • NS: ${st.ngaySinh || "—"}</span>
             </div>
           `).join("");
 
           dd.querySelectorAll(".dropdown-item").forEach(el => {
             el.addEventListener("mousedown", (e) => {
               e.preventDefault();
-              inp.value = el.getAttribute("data-name");
-              const dobEl = document.getElementById(inp.id.replace("_name", "_dob"));
-              const gtEl = document.getElementById(inp.id.replace("_name", "_gt"));
-              if (dobEl && el.getAttribute("data-dob")) dobEl.value = el.getAttribute("data-dob");
-              if (gtEl && el.getAttribute("data-gt")) gtEl.value = el.getAttribute("data-gt");
-              dd.style.display = "none";
+              applyChoice(el);
             });
           });
           dd.style.display = "block";
@@ -968,29 +1231,45 @@
 
         inp.addEventListener("input", renderList);
         inp.addEventListener("focus", renderList);
-        inp.addEventListener("blur", () => setTimeout(() => { dd.style.display = "none"; }, 160));
+        inp.addEventListener("blur", () => setTimeout(() => { dd.style.display = "none"; }, 200));
+        attachDropdownKeyboard(inp, dd, applyChoice);
       });
     }
     bindStudentAutocomplete();
 
-    // Autocomplete giáo viên
+    const gvcnInput = document.getElementById("gvcnName");
+    const teacherDd = document.getElementById("teacherDropdown");
+
+    const applyTeacherChoice = (el) => {
+      const name = el.getAttribute("data-name");
+      const role = el.getAttribute("data-role");
+      const phone = el.getAttribute("data-phone");
+      const phoneFmt = phone ? ("SĐT: 0" + phone.replace(/^0/, "")) : "";
+      gvcnInput.value = name;
+      selectedTeacher = { hoTen: name, chucVu: role, dienThoai: phone };
+      document.getElementById("gvcnMeta").textContent = [role, phoneFmt].filter(Boolean).join(" • ");
+      teacherDd.style.display = "none";
+      saveDraftToLocal();
+    };
+
     function showTeacherSuggestions(queryText) {
-      const dd = document.getElementById("teacherDropdown");
+      saveDraftToLocal();
+      if (TEACHERS.length === 0) {
+        teacherDd.innerHTML = '<div class="dropdown-empty">Đang tải danh sách giáo viên...</div>';
+        teacherDd.style.display = "block";
+        return;
+      }
       const q = removeDiacritics(queryText);
       const matches = q
-        ? TEACHERS.filter(t =>
-            removeDiacritics(t.hoTen).includes(q) ||
-            removeDiacritics(t.chucVu || "").includes(q) ||
-            removeDiacritics(t.dienThoai || "").includes(q)
-          )
+        ? TEACHERS.filter(t => t.nameNorm.includes(q) || t.roleNorm.includes(q) || t.phoneNorm.includes(q))
         : TEACHERS.slice(0, 12);
 
       if (matches.length === 0) {
-        dd.style.display = "none";
+        teacherDd.style.display = "none";
         return;
       }
 
-      dd.innerHTML = matches.slice(0, 12).map(t => {
+      teacherDd.innerHTML = matches.slice(0, 12).map(t => {
         const phoneFmt = t.dienThoai ? ("SĐT: 0" + t.dienThoai.replace(/^0/, "")) : "";
         const meta = [t.chucVu, phoneFmt].filter(Boolean).join(" • ");
         return `
@@ -1001,44 +1280,70 @@
         `;
       }).join("");
 
-      dd.querySelectorAll(".dropdown-item").forEach(el => {
+      teacherDd.querySelectorAll(".dropdown-item").forEach(el => {
         el.addEventListener("mousedown", (e) => {
           e.preventDefault();
-          const name = el.getAttribute("data-name");
-          const role = el.getAttribute("data-role");
-          const phone = el.getAttribute("data-phone");
-          const phoneFmt = phone ? ("SĐT: 0" + phone.replace(/^0/, "")) : "";
-          document.getElementById("gvcnName").value = name;
-          selectedTeacher = { hoTen: name, chucVu: role, dienThoai: phone };
-          document.getElementById("gvcnMeta").textContent = [role, phoneFmt].filter(Boolean).join(" • ");
-          dd.style.display = "none";
+          applyTeacherChoice(el);
         });
       });
-      dd.style.display = "block";
+      teacherDd.style.display = "block";
     }
 
-    document.getElementById("gvcnName").addEventListener("blur", () => {
-      setTimeout(() => { document.getElementById("teacherDropdown").style.display = "none"; }, 160);
-    });
+    gvcnInput.addEventListener("input", () => showTeacherSuggestions(gvcnInput.value));
+    gvcnInput.addEventListener("focus", () => showTeacherSuggestions(gvcnInput.value));
+    gvcnInput.addEventListener("blur", () => setTimeout(() => { teacherDd.style.display = "none"; }, 200));
+    attachDropdownKeyboard(gvcnInput, teacherDd, applyTeacherChoice);
 
-    // Tải danh sách 1.774 HS & 91 GV từ Google Sheets
     async function loadSchoolData() {
       const stEl = document.getElementById("dataStatus");
-      stEl.textContent = "(Đang đồng bộ DS HS & GV...)";
+      try {
+        const cached = sessionStorage.getItem("pnl_school_data_v1");
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          hydrateSchoolLists(parsed.students || [], parsed.teachers || []);
+          stEl.className = "sync-pill ok";
+          stEl.textContent = `✓ ${STUDENTS.length} HS • ${TEACHERS.length} GV`;
+          if (lopSelect.value) onLopChange(true);
+        }
+      } catch (e) {}
+
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=getData`);
         if (res.ok) {
           const json = await res.json();
-          if (json.status === "ok") {
-            STUDENTS = json.students || [];
-            TEACHERS = json.teachers || [];
-            stEl.textContent = `(Đã đồng bộ ${STUDENTS.length} HS • ${TEACHERS.length} GV)`;
-            if (lopSelect.value) onLopChange();
+          if (json.status === "ok" && Array.isArray(json.students)) {
+            hydrateSchoolLists(json.students, json.teachers || []);
+            try {
+              sessionStorage.setItem("pnl_school_data_v1", JSON.stringify({ students: json.students, teachers: json.teachers || [] }));
+            } catch (e2) {}
+            stEl.className = "sync-pill ok";
+            stEl.textContent = `✓ ${STUDENTS.length} HS • ${TEACHERS.length} GV`;
+            if (lopSelect.value) onLopChange(true);
             return;
           }
         }
-      } catch (e) {}
-      stEl.textContent = "(Sẵn sàng nhập liệu)";
+        throw new Error("API không trả về getData");
+      } catch (err) {
+        if (STUDENTS.length === 0) {
+          stEl.className = "sync-pill err";
+          stEl.textContent = "⚠️ Chưa tải được DS";
+        }
+      }
+    }
+
+    function hydrateSchoolLists(rawStudents, rawTeachers) {
+      STUDENTS = rawStudents.map(s => ({
+        ...s,
+        lopNorm: normalizeClassCode(s.lop),
+        nameNorm: removeDiacritics(s.hoTen),
+        idNorm: removeDiacritics(s.id)
+      }));
+      TEACHERS = rawTeachers.map(t => ({
+        ...t,
+        nameNorm: removeDiacritics(t.hoTen),
+        roleNorm: removeDiacritics(t.chucVu),
+        phoneNorm: removeDiacritics(t.dienThoai)
+      }));
     }
     loadSchoolData();
 
@@ -1050,17 +1355,34 @@
       return "Khối 10";
     }
 
-    function onLopChange() {
-      const lop = lopSelect.value;
+    function onLopChange(skipRestore) {
+      const lop = normalizeClassCode(lopSelect.value);
       const khoi = getKhoi(lop);
       const box10 = document.getElementById("qpanBoxK10");
       const box112 = document.getElementById("qpanBoxK11_12");
       const sub112 = document.getElementById("qpanSubTitle11_12");
+      const poolInfo = document.getElementById("classPoolInfo");
+
       document.getElementById("printClassTitle").textContent = lop ? `Lớp: ${lop}` : "Lớp: ………………";
 
+      if (!skipRestore && lop) {
+        restoreDraftFromLocal(lop);
+      }
+
+      if (lop && STUDENTS.length > 0) {
+        const cnt = STUDENTS.filter(s => s.lopNorm === lop).length;
+        poolInfo.innerHTML = cnt > 0
+          ? `📌 Gợi ý theo <b>Lớp ${lop}</b> (${cnt} HS)`
+          : `📌 Lớp <b>${lop}</b> (Toàn trường)`;
+      } else if (lop) {
+        poolInfo.innerHTML = `📌 Đang chọn <b>Lớp ${lop}</b>`;
+      } else {
+        poolInfo.innerHTML = "📌 Chưa chọn lớp";
+      }
+
       if (lop && TEACHERS.length > 0) {
-        const targetRole = removeDiacritics(`gvcn-${lop}`);
-        const matchedGv = TEACHERS.find(t => removeDiacritics(t.chucVu || "").replace(/\s+/g, "") === targetRole);
+        const targetRole = removeDiacritics(`gvcn-${lop}`).replace(/\s+/g, "");
+        const matchedGv = TEACHERS.find(t => t.roleNorm.replace(/\s+/g, "") === targetRole);
         if (matchedGv) {
           document.getElementById("gvcnName").value = matchedGv.hoTen;
           const phoneFmt = matchedGv.dienThoai ? ("SĐT: 0" + matchedGv.dienThoai.replace(/^0/, "")) : "";
@@ -1081,9 +1403,51 @@
         box112.classList.remove("hidden");
         sub112.textContent = "Chạy vũ trang (mỗi lớp 5 HS, trong đó có ít nhất 1 HS nữ tham gia)";
       }
+
+      updateLiveStatus();
     }
 
-    // Xuất phiếu in A4 chuẩn
+    function updateLiveStatus() {
+      const res = collectAndValidate(true);
+      const el = document.getElementById("liveCheckStatus");
+      if (res.count === 0) {
+        el.style.color = "#475569";
+        el.textContent = "Đã điền: 0 lượt VĐV";
+      } else if (res.liveWarnings.length > 0) {
+        el.style.color = "#b91c1c";
+        el.textContent = `⚠️ ${res.count} lượt • ${res.liveWarnings[0]}`;
+      } else {
+        el.style.color = "#15803d";
+        el.textContent = `✅ Hợp lệ: ${res.count} lượt VĐV`;
+      }
+    }
+
+    function saveDraftToLocal() {
+      const lop = normalizeClassCode(lopSelect.value);
+      if (!lop) return;
+      const draft = {};
+      document.querySelectorAll("#tabForm input, #tabForm select").forEach(el => {
+        if (el.id && el.id !== "lopSelect" && el.type !== "button") {
+          draft[el.id] = el.value;
+        }
+      });
+      try {
+        localStorage.setItem(`pnl_hkpd_draft_${lop}`, JSON.stringify(draft));
+      } catch (e) {}
+    }
+
+    function restoreDraftFromLocal(lop) {
+      try {
+        const raw = localStorage.getItem(`pnl_hkpd_draft_${lop}`);
+        if (!raw) return;
+        const draft = JSON.parse(raw);
+        Object.keys(draft).forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = draft[id];
+        });
+      } catch (e) {}
+    }
+
     function printOfficialForm() {
       const lop = lopSelect.value;
       if (!lop) {
@@ -1094,7 +1458,6 @@
       window.print();
     }
 
-    // Chuyển đổi giữa Tab Phiếu đăng ký và Tab Xem các lớp đăng ký
     function switchTab(tabName) {
       hideAlert();
       const tabForm = document.getElementById("tabForm");
@@ -1122,7 +1485,6 @@
       }
     }
 
-    // Tải danh sách đăng ký của 39 lớp từ Google Sheets
     async function loadRegistrations(showToast) {
       const tbody = document.getElementById("detailTableBody");
       tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#64748b; padding:18px;">⏳ Đang tải dữ liệu đăng ký của 39 lớp...</td></tr>';
@@ -1138,7 +1500,7 @@
           if (showToast) showAlert("✅ Đã cập nhật dữ liệu mới nhất từ hệ thống Đoàn trường!", "ok");
         }
       } catch (e) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#b91c1c; padding:18px;">❌ Không tải được dữ liệu. Kiểm tra lại kết nối mạng hoặc bản triển khai Apps Script.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#b91c1c; padding:18px;">❌ Không tải được dữ liệu. Kiểm tra lại bản triển khai Apps Script.</td></tr>';
       }
     }
 
@@ -1157,7 +1519,6 @@
       document.getElementById("statPending").textContent = `${39 - submittedCount}`;
       document.getElementById("statEntries").textContent = `${ALL_REGISTRATIONS.length}`;
 
-      // Nạp danh sách nội dung thi vào dropdown lọc
       const evSel = document.getElementById("filterDetailEvent");
       const currentEv = evSel.value;
       const uniqueEvents = [...new Set(ALL_REGISTRATIONS.map(r => r.noiDung))];
@@ -1248,20 +1609,18 @@
       `).join("");
     }
 
-    // Bấm vào 1 lớp trong Tab 2 -> Nạp dữ liệu lớp đó vào Phiếu đăng ký để xem/sửa/in A4 ngay!
     function inspectClass(lop) {
       const classRows = ALL_REGISTRATIONS.filter(r => r.lop === lop);
       switchTab("form");
       clearInputsOnly();
       lopSelect.value = lop;
-      onLopChange();
+      onLopChange(true);
 
       if (classRows.length === 0) {
         showAlert(`Lớp <b>${lop}</b> chưa nộp đăng ký. Anh/chị có thể nhập trực tiếp trên phiếu này.`, "ok");
         return;
       }
 
-      // Parse thông tin GVCN, Bí thư, Ngày sinh từ ghi chú
       const parseMeta = (noteStr) => {
         const parts = (noteStr || "").split("|").map(s => s.trim());
         let dob = "", role = "", gvcn = "", biThu = "";
@@ -1278,7 +1637,6 @@
       if (firstMeta.gvcn) document.getElementById("gvcnName").value = firstMeta.gvcn;
       if (firstMeta.biThu) document.getElementById("biThuName").value = firstMeta.biThu;
 
-      // Đổ dữ liệu vào các ô HKPĐ
       let clNamIdx = 0;
       let clNuIdx = 0;
       const qpanRows = [];
@@ -1309,7 +1667,6 @@
         }
       });
 
-      // Đổ dữ liệu QP-AN
       const khoi = getKhoi(lop);
       if (khoi === "Khối 10") {
         qpanRows.slice(0, 10).forEach((r, idx) => {
@@ -1326,7 +1683,8 @@
         });
       }
 
-      showAlert(`📋 Đã nạp phiếu đăng ký của <b>Lớp ${lop}</b> (${classRows.length} lượt). Anh/chị có thể bấm <b>"🖨️ Xuất phiếu in A4"</b> ngay!`, "ok");
+      updateLiveStatus();
+      showAlert(`📋 Đã nạp phiếu đăng ký của <b>Lớp ${lop}</b> (${classRows.length} lượt). Anh/chị có thể bấm <b>"🖨️ In A4"</b> ngay!`, "ok");
     }
 
     function showAlert(msg, type) {
@@ -1346,18 +1704,19 @@
       return (s || "").trim().replace(/\s+/g, " ");
     }
 
-    function collectAndValidate() {
+    function collectAndValidate(silentMode) {
       const lop = lopSelect.value;
       const khoi = getKhoi(lop);
       const gvcn = cleanStr(document.getElementById("gvcnName").value);
       const biThu = cleanStr(document.getElementById("biThuName").value);
 
-      if (!lop) return { error: "Vui lòng chọn <b>Lớp</b> trên phiếu đăng ký." };
-      if (!gvcn || !biThu) return { error: "Vui lòng nhập đầy đủ họ tên <b>Giáo viên chủ nhiệm</b> và <b>TM. BCH Chi đoàn</b>." };
-
       const entries = [];
       const errors = [];
+      const liveWarnings = [];
       const dkCount = {};
+
+      if (!lop) errors.push("Vui lòng chọn <b>Lớp</b> trên phiếu đăng ký.");
+      if (!gvcn || !biThu) errors.push("Vui lòng nhập đầy đủ họ tên <b>Giáo viên chủ nhiệm</b> và <b>TM. BCH Chi đoàn</b>.");
 
       // 1. Điền kinh
       const dkList = [
@@ -1373,7 +1732,10 @@
         if (name) {
           const k = removeDiacritics(name);
           dkCount[k] = (dkCount[k] || 0) + 1;
-          if (dkCount[k] > 2) errors.push(`Học sinh <b>${name}</b> đăng ký quá 02 nội dung Điền kinh.`);
+          if (dkCount[k] > 2) {
+            errors.push(`Học sinh <b>${name}</b> đăng ký quá 02 nội dung Điền kinh.`);
+            liveWarnings.push(`${name} quá 2 môn Điền kinh`);
+          }
           entries.push({ lop, khoi, phanMon: "Hội khỏe Phù Đổng", noiDung: item.label, hoTen: name, ngaySinh: dob, gioiTinh: gt, ghiChu: "VĐV chính thức" });
         }
       });
@@ -1394,8 +1756,12 @@
 
         if ((n1 && !n2) || (!n1 && n2)) {
           errors.push(`Nội dung <b>${pair.label}</b> phải có đủ cả 02 VĐV.`);
+          liveWarnings.push(`${pair.label} thiếu 1 VĐV`);
         } else if (n1 && n2) {
-          if (removeDiacritics(n1) === removeDiacritics(n2)) errors.push(`Nội dung <b>${pair.label}</b> bị trùng tên hai VĐV.`);
+          if (removeDiacritics(n1) === removeDiacritics(n2)) {
+            errors.push(`Nội dung <b>${pair.label}</b> bị trùng tên hai VĐV.`);
+            liveWarnings.push(`${pair.label} trùng tên`);
+          }
           entries.push({ lop, khoi, phanMon: "Hội khỏe Phù Đổng", noiDung: pair.label, hoTen: n1, ngaySinh: d1, gioiTinh: g1, ghiChu: "VĐV 1" });
           entries.push({ lop, khoi, phanMon: "Hội khỏe Phù Đổng", noiDung: pair.label, hoTen: n2, ngaySinh: d2, gioiTinh: g2, ghiChu: "VĐV 2" });
         }
@@ -1429,7 +1795,10 @@
             entries.push({ lop, khoi, phanMon: "Hội thao QP-AN", noiDung: "Điều lệnh đội ngũ (K10)", hoTen: name, ngaySinh: dob, gioiTinh: gt, ghiChu: k10Roles[i] });
           }
         }
-        if (count10 > 0 && count10 < 10) errors.push(`Điều lệnh đội ngũ Khối 10 cần đủ 10 học sinh (hiện có ${count10}/10).`);
+        if (count10 > 0 && count10 < 10) {
+          errors.push(`Điều lệnh đội ngũ Khối 10 cần đủ 10 học sinh (hiện có ${count10}/10).`);
+          liveWarnings.push(`Điều lệnh K10 mới có ${count10}/10 HS`);
+        }
       } else {
         const ndQpan = khoi === "Khối 11" ? "Tháo lắp súng AK (K11)" : "Chạy vũ trang (K12)";
         let count112 = 0;
@@ -1440,16 +1809,29 @@
           const gt = document.getElementById(`k112_gt_${i}`).value;
           const note = cleanStr(document.getElementById(`k112_note_${i}`).value);
           if (name) {
-            if (!gt) errors.push(`QP-AN dòng ${i + 1}: Chưa chọn giới tính cho HS <b>${name}</b>.`);
+            if (!gt) {
+              errors.push(`QP-AN dòng ${i + 1}: Chưa chọn giới tính cho HS <b>${name}</b>.`);
+              liveWarnings.push(`Dòng ${i + 1} QP-AN thiếu giới tính`);
+            }
             count112++;
             if (gt === "Nữ") female112++;
             entries.push({ lop, khoi, phanMon: "Hội thao QP-AN", noiDung: ndQpan, hoTen: name, ngaySinh: dob, gioiTinh: gt, ghiChu: note });
           }
         }
         if (count112 > 0) {
-          if (count112 !== 5) errors.push(`${khoi} (${ndQpan}) yêu cầu đúng <b>05 học sinh</b> (hiện có ${count112}/5).`);
-          if (female112 < 1) errors.push(`${khoi} (${ndQpan}) bắt buộc có <b>ít nhất 01 học sinh Nữ</b>.`);
+          if (count112 !== 5) {
+            errors.push(`${khoi} (${ndQpan}) yêu cầu đúng <b>05 học sinh</b> (hiện có ${count112}/5).`);
+            liveWarnings.push(`QP-AN mới có ${count112}/5 HS`);
+          }
+          if (female112 < 1) {
+            errors.push(`${khoi} (${ndQpan}) bắt buộc có <b>ít nhất 01 học sinh Nữ</b>.`);
+            liveWarnings.push(`QP-AN thiếu 01 HS Nữ`);
+          }
         }
+      }
+
+      if (silentMode) {
+        return { count: entries.length, liveWarnings };
       }
 
       if (entries.length === 0) errors.push("Chưa có học sinh nào được điền trên phiếu đăng ký.");
@@ -1470,15 +1852,16 @@
 
     async function submitForm() {
       hideAlert();
-      const res = collectAndValidate();
+      const res = collectAndValidate(false);
       if (res.error) {
         showAlert(res.error, "err");
         return;
       }
 
       const btn = document.getElementById("btnSubmit");
-      btn.disabled = true;
-      btn.textContent = "⏳ Đang gửi...";
+      const btnMob = document.getElementById("btnSubmitMobile");
+      if (btn) { btn.disabled = true; btn.textContent = "⏳ Đang gửi..."; }
+      if (btnMob) { btnMob.disabled = true; btnMob.textContent = "⏳ Đang gửi..."; }
 
       try {
         await fetch(APPS_SCRIPT_URL, {
@@ -1488,14 +1871,14 @@
           body: JSON.stringify(res.payload)
         });
         showAlert(
-          `✅ <b>Đã gửi đăng ký thành công cho Lớp ${res.payload.lop}!</b> Ghi nhận <b>${res.payload.entries.length} lượt</b>. Anh/chị có thể bấm <b>"🖨️ Xuất phiếu in A4"</b> để in bản ký xác nhận.`,
+          `✅ <b>Đã gửi đăng ký thành công cho Lớp ${res.payload.lop}!</b> Ghi nhận <b>${res.payload.entries.length} lượt</b>. Anh/chị có thể bấm <b>"🖨️ In A4"</b> để xuất phiếu ký xác nhận.`,
           "ok"
         );
       } catch (err) {
         showAlert("❌ Lỗi kết nối khi gửi dữ liệu. Vui lòng thử lại.", "err");
       } finally {
-        btn.disabled = false;
-        btn.textContent = "📤 Gửi đăng ký";
+        if (btn) { btn.disabled = false; btn.textContent = "📤 Gửi đăng ký"; }
+        if (btnMob) { btnMob.disabled = false; btnMob.textContent = "📤 Gửi đăng ký"; }
       }
     }
 
@@ -1508,10 +1891,15 @@
       });
       document.getElementById("gvcnMeta").textContent = "";
       selectedTeacher = null;
+      updateLiveStatus();
     }
 
     function resetAll() {
       if (!confirm("Xóa toàn bộ nội dung đang nhập trên phiếu?")) return;
+      const lop = normalizeClassCode(lopSelect.value);
+      if (lop) {
+        try { localStorage.removeItem(`pnl_hkpd_draft_${lop}`); } catch (e) {}
+      }
       clearInputsOnly();
       hideAlert();
     }
