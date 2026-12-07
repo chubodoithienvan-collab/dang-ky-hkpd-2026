@@ -624,7 +624,7 @@
   </div>
 
   <div id="lockBanner" class="lock-banner">
-    🔒 ĐÃ HẾT HẠN NỘP ĐĂNG KÝ (Hạn chót: 08h00 ngày 07/12/2026). Hệ thống đã khóa gửi/cập nhật bài nộp mới; anh/chị vẫn có thể xem danh sách, bảng thi đấu và xuất phiếu in A4.
+    🔒 ĐÃ HẾT HẠN NỘP ĐĂNG KÝ (Hạn chót: 08h00 ngày 10/12/2026). Hệ thống đã khóa gửi/cập nhật bài nộp mới; anh/chị vẫn có thể xem danh sách, bảng thi đấu và xuất phiếu in A4.
   </div>
 
   <div id="adminPanel" class="admin-panel">
@@ -670,7 +670,7 @@
       </div>
 
       <div class="rule-note">
-        <b>Hướng dẫn nhập nhanh:</b> Chọn <b>Lớp</b> để tự điền <b>GVCN</b> và lọc sẵn danh sách học sinh của lớp. Gõ tên <b>không dấu hoặc có dấu</b> (VD: <code>vu truong an</code>) để tự điền <b>Họ tên + Ngày sinh</b>. Hạn nộp: <b>08h00 ngày 07/12/2026</b>.
+        <b>Hướng dẫn nhập nhanh:</b> Chọn <b>Lớp</b> để tự điền <b>GVCN</b> và lọc sẵn danh sách học sinh của lớp. Gõ tên <b>không dấu hoặc có dấu</b> (VD: <code>vu truong an</code>) để tự điền <b>Họ tên + Ngày sinh</b>. Hạn nộp: <b>08h00 ngày 10/12/2026</b>.
       </div>
 
       <div class="live-summary-bar" id="liveSummaryBar">
@@ -730,7 +730,7 @@
       </div>
 
       <div class="print-footer-note">
-        * Lưu ý: Mỗi VĐV điền kinh đăng ký tối đa 02 nội dung. Các lớp nộp phiếu đăng ký trước 08h00 ngày 07/12/2026 tại Văn phòng Đoàn trường.
+        * Lưu ý: Mỗi VĐV điền kinh đăng ký tối đa 02 nội dung. Các lớp nộp phiếu đăng ký trước 08h00 ngày 10/12/2026 tại Văn phòng Đoàn trường.
       </div>
 
       <div class="sign-grid">
@@ -921,7 +921,7 @@
 
   <script>
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpwuUJowYPVgFE6rr4TofpZtpmEPkw8HQWPHfj46F8DuSGmiLcOJBWQqu9K6499sju/exec";
-    const DEADLINE_MS = new Date("2026-12-07T08:00:00+07:00").getTime();
+    const DEADLINE_MS = new Date("2026-12-10T08:00:00+07:00").getTime();
 
     let STUDENTS = [];
     let TEACHERS = [];
@@ -1007,7 +1007,7 @@
     }
 
     function evaluateDeadlineLock(serverLockedFlag) {
-      const rawExpired = Boolean(serverLockedFlag) || (Date.now() > DEADLINE_MS);
+      const rawExpired = Boolean(serverLockedFlag) || (Date.now() >= DEADLINE_MS);
       isDeadlineExpired = rawExpired && !isAdminUser;
       const banner = document.getElementById("lockBanner");
       const btnSub = document.getElementById("btnSubmit");
@@ -1160,7 +1160,7 @@
 
     checkSessionAuth();
     evaluateDeadlineLock(false);
-    setInterval(() => evaluateDeadlineLock(false), 30000);
+    setInterval(() => evaluateDeadlineLock(false), 1000);
 
     const ALL_39_CLASSES = [
       ...Array.from({ length: 14 }, (_, i) => ({ lop: `10C${i + 1}`, khoi: "Khối 10" })),
@@ -2211,7 +2211,7 @@
           });
         });
         if (!CLASS_STATUS_MAP[normLop]) CLASS_STATUS_MAP[normLop] = { lop: normLop, khoi: res.payload.khoi };
-        CLASS_STATUS_MAP[normLop].trangThaiNop = (Date.now() <= DEADLINE_MS) ? "Đúng hạn" : (isAdminUser ? "BTC cập nhật" : "Nộp muộn");
+        CLASS_STATUS_MAP[normLop].trangThaiNop = (Date.now() < DEADLINE_MS) ? "Đúng hạn" : (isAdminUser ? "BTC cập nhật" : "Nộp muộn");
 
         updateStatsAndFilters();
         renderClassGrid();
