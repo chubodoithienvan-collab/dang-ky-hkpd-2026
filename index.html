@@ -10,6 +10,7 @@
       --navy-mid: #1f4070;
       --navy-light: #2b5a9e;
       --gold: #d97706;
+      --accent: #d97706;
       --bg: #e7eef6;
       --paper: #ffffff;
       --ink: #0f172a;
@@ -462,6 +463,7 @@
     /* ===================================================================== */
     /* BẢNG THI ĐẤU TRỰC QUAN & PHÂN CÔNG TRỌNG TÀI                          */
     /* ===================================================================== */
+    .print-bracket-header { display: none; }
     .branch-section-title {
       background: linear-gradient(90deg, #1b365d 0%, #2b5a9e 100%);
       color: #fff;
@@ -544,7 +546,9 @@
     @media print {
       body { background: #fff !important; font-family: "Times New Roman", Times, serif !important; font-size: 12pt !important; line-height: 1.25 !important; padding-bottom: 0 !important; }
       .login-overlay, .lock-banner, .admin-panel, .topbar, .mobile-bottom-bar, .alert-box, .rule-note, .live-summary-bar, .dropdown-list, .teacher-info-tag, .class-bar, #tabMonitor, #tabBracket, #tabStanding { display: none !important; }
-      #tabForm { display: block !important; }
+
+      /* Chế độ in Tab 1 (Phiếu đăng ký) */
+      body:not(.printing-bracket) #tabForm { display: block !important; }
       .print-class-title { display: block !important; }
       .page { box-shadow: none !important; border: none !important; border-radius: 0 !important; margin: 0 !important; padding: 0 !important; max-width: 100% !important; width: 100% !important; }
       .doc-header { display: grid !important; grid-template-columns: 1fr 1.1fr !important; margin-bottom: 8px !important; }
@@ -571,6 +575,19 @@
       .sign-grid { display: grid !important; grid-template-columns: 1fr 1fr !important; background: transparent !important; border: none !important; padding: 0 !important; margin-top: 10px !important; page-break-inside: avoid; }
       .sign-title { font-size: 12pt !important; }
       .sign-sub { font-size: 11pt !important; margin-bottom: 38px !important; }
+
+      /* Chế độ in Tab 3 (Lịch & Sơ đồ thi đấu + Trọng tài) */
+      body.printing-bracket #tabForm { display: none !important; }
+      body.printing-bracket #tabBracket { display: block !important; }
+      body.printing-bracket .hub-wrap { max-width: 100% !important; margin: 0 !important; padding: 0 !important; }
+      body.printing-bracket .panel-3d { box-shadow: none !important; border: none !important; padding: 0 !important; }
+      body.printing-bracket .panel-hdr, body.printing-bracket .admin-match-controls { display: none !important; }
+      body.printing-bracket .print-bracket-header { display: block !important; text-align: center; margin-bottom: 12px; }
+      body.printing-bracket .branch-section-title { background: #e2e8f0 !important; color: #000 !important; box-shadow: none !important; border: 1px solid #000; page-break-after: avoid; -webkit-print-color-adjust: exact; }
+      body.printing-bracket .matches-grid-3d { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+      body.printing-bracket .match-card-3d { box-shadow: none !important; border: 1px solid #000 !important; background: #fff !important; page-break-inside: avoid; padding: 8px 10px !important; }
+      body.printing-bracket .match-code { background: #f1f5f9 !important; color: #000 !important; border: 1px solid #94a3b8; }
+      body.printing-bracket .vs-badge { background: #334155 !important; -webkit-print-color-adjust: exact; }
     }
   </style>
 </head>
@@ -618,6 +635,7 @@
       </div>
 
       <div class="actions hidden" id="hubActions">
+        <button type="button" id="btnPrintBracketTop" class="btn-3d btn-print-3d hidden" onclick="printBracketSheet()">🖨️ In lịch thi đấu</button>
         <button type="button" class="btn-3d btn-refresh-3d" onclick="loadRegistrations(true)">🔄 Làm mới dữ liệu</button>
       </div>
     </div>
@@ -843,6 +861,11 @@
   <div id="tabBracket" class="hidden">
     <div class="hub-wrap">
       <div class="panel-3d">
+        <div class="print-bracket-header">
+          <div style="font-size:12pt; font-weight:bold; text-transform:uppercase;">BCH ĐOÀN TRƯỜNG THPT PHẠM NGŨ LÃO – BAN TỔ CHỨC GIẢI</div>
+          <div id="printBracketTitle" style="font-size:14pt; font-weight:bold; text-transform:uppercase; margin-top:4px;">LỊCH & SƠ ĐỒ THI ĐẤU HKPĐ 2026 – 2027</div>
+        </div>
+
         <div class="panel-hdr">
           <h2>🏆 Bảng thi đấu, Sơ đồ nhánh & Phân công Trọng tài</h2>
           <div class="filter-row">
@@ -861,7 +884,7 @@
         <!-- Thanh công cụ riêng cho Quản trị viên (BTC) -->
         <div id="adminBracketToolbar" class="admin-panel" style="margin:0 0 14px 0;">
           <div class="admin-panel-title">
-            🎲 <b>ĐIỀU HÀNH BỐC THĂM & TRỌNG TÀI (BTC):</b> Bấm bốc thăm chia nhánh tự động theo điều lệ (K10 chọn 1, K11 chọn 1, K12 chia 2 nhánh A/B chọn 2), sau đó phân công Trọng tài, Sân/Giờ và chọn Đội thắng cho từng trận.
+            🎲 <b>ĐIỀU HÀNH BỐC THĂM & TRỌNG TÀI (BTC):</b> Bấm bốc thăm chia nhánh tự động theo điều lệ (K10 chọn 1, K11 chia 2 nhánh A/B chọn 2, K12 chọn 1), sau đó phân công Trọng tài, Sân/Giờ và chọn Đội thắng cho từng trận.
           </div>
           <div class="admin-panel-btns">
             <button type="button" class="btn-3d btn-admin-draw" onclick="adminRunOfficialDraw(false)">🎲 Bốc thăm nội dung này</button>
@@ -930,6 +953,7 @@
     let ALL_MATCHES = [];
     let selectedTeacher = null;
     let isDeadlineExpired = false;
+    let currentTabName = "form";
 
     const CLASS_PASS_HASH = "0217426212be2d9608a2b87928132dc7615e39a7054a7a9e44a72d0d77e63812";
     const ADMIN_PASS_HASH = "b7e95b236c4a8f2c40b16921ef0b7a59ad5876dac27bdb9b732b87ac00a78434";
@@ -1074,13 +1098,13 @@
       }
     }
 
-    // Admin chạy Bốc thăm & Chia nhánh tự động theo điều lệ và lưu cứng lên Google Sheets
+    // Admin chạy Bốc thăm & Chia nhánh tự động theo điều lệ mới (K11 lấy 2 đội) và lưu cứng lên Google Sheets
     async function adminRunOfficialDraw(drawAll) {
       if (!isAdminUser) return;
       const evName = document.getElementById("bracketEventSelect").value;
       const msg = drawAll
-        ? "Bốc thăm & chia nhánh CHÍNH THỨC cho CẢ 4 NỘI DUNG từ danh sách lớp đã đăng ký (lưu cứng lên Google Sheets để toàn trường theo dõi)?"
-        : `Bốc thăm & chia nhánh CHÍNH THỨC cho nội dung "${evName}" từ danh sách lớp đã đăng ký?`;
+        ? "Bốc thăm & chia nhánh CHÍNH THỨC cho CẢ 4 NỘI DUNG từ danh sách lớp đã đăng ký (K10 chọn 1, K11 chia 2 nhánh A/B chọn 2, K12 chọn 1)?"
+        : `Bốc thăm & chia nhánh CHÍNH THỨC cho nội dung "${evName}" từ danh sách lớp đã đăng ký (K11 chia 2 nhánh A/B chọn 2)?`;
       if (!confirm(msg)) return;
 
       showAlert("⏳ Đang thực hiện bốc thăm ngẫu nhiên và chia nhánh theo điều lệ...", "ok");
@@ -1171,7 +1195,7 @@
     function removeDiacritics(str) {
       return (str || "")
         .normalize("NFD")
-        .replace(/[̀-ͯ]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .replace(/đ/g, "d")
         .replace(/Đ/g, "D")
         .toLowerCase()
@@ -1623,11 +1647,27 @@
         showAlert("Vui lòng chọn <b>Lớp</b> trước khi xuất phiếu in A4.", "err");
         return;
       }
+      document.body.classList.remove("printing-bracket");
       document.getElementById("printClassTitle").textContent = `Lớp: ${lop}`;
       window.print();
     }
 
+    function printBracketSheet() {
+      const evName = document.getElementById("bracketEventSelect").value;
+      const fLop = document.getElementById("bracketClassFilter").value;
+      const titleEl = document.getElementById("printBracketTitle");
+      if (titleEl) {
+        titleEl.textContent = fLop !== "ALL"
+          ? `LỊCH & SƠ ĐỒ THI ĐẤU: ${evName.toUpperCase()} (LỚP ${fLop})`
+          : `LỊCH & SƠ ĐỒ THI ĐẤU: ${evName.toUpperCase()}`;
+      }
+      document.body.classList.add("printing-bracket");
+      window.print();
+      setTimeout(() => document.body.classList.remove("printing-bracket"), 500);
+    }
+
     function switchTab(tabName) {
+      currentTabName = tabName;
       hideAlert();
       const tabs = {
         form: { el: document.getElementById("tabForm"), btn: document.getElementById("btnTabForm") },
@@ -1647,12 +1687,14 @@
 
       const formAct = document.getElementById("formActions");
       const hubAct = document.getElementById("hubActions");
+      const btnPrintBrk = document.getElementById("btnPrintBracketTop");
       if (tabName === "form") {
         formAct.classList.remove("hidden");
         hubAct.classList.add("hidden");
       } else {
         formAct.classList.add("hidden");
         hubAct.classList.remove("hidden");
+        if (btnPrintBrk) btnPrintBrk.classList.toggle("hidden", tabName !== "bracket");
         if (ALL_REGISTRATIONS.length === 0 && ALL_MATCHES.length === 0) {
           loadRegistrations(false);
         } else {
@@ -1801,7 +1843,6 @@
       }
 
       if (evMatches.length === 0) {
-        // Thống kê số lớp đã đăng ký thực tế ở nội dung này để báo cho người xem/BTC
         const regClasses = new Set(ALL_REGISTRATIONS.filter(r => r.noiDung === evName).map(r => r.lop));
         wrap.innerHTML = `
           <div style="background:#f8fafc; border:1px dashed #94a3b8; border-radius:12px; padding:22px; text-align:center; color:#334155;">
@@ -1810,15 +1851,15 @@
             </div>
             <div style="font-size:13px;">
               Hiện có <b>${regClasses.size} lớp</b> đã đăng ký nội dung này.
-              ${isAdminUser ? 'Bấm nút <b>"🎲 Bốc thăm nội dung này"</b> ở thanh vàng phía trên để hệ thống tự chia nhánh theo điều lệ!' : 'Ban tổ chức sẽ cập nhật lịch & nhánh đấu sau khi chốt danh sách đăng ký.'}
+              ${isAdminUser ? 'Bấm nút <b>"🎲 Bốc thăm nội dung này"</b> ở thanh vàng phía trên để hệ thống tự chia nhánh theo điều lệ (K10 chọn 1, K11 chia 2 nhánh A/B chọn 2, K12 chọn 1)!' : 'Ban tổ chức sẽ cập nhật lịch & nhánh đấu sau khi chốt danh sách đăng ký.'}
             </div>
           </div>
         `;
         return;
       }
 
-      // Nhóm theo Khối / Nhánh
-      const branchOrder = ["Khối 10", "Khối 11", "Khối 12 - Nhánh A", "Khối 12 - Nhánh B", "Chung kết Toàn trường"];
+      // Nhóm theo Khối / Nhánh (K11 chia 2 nhánh A & B)
+      const branchOrder = ["Khối 10", "Khối 11 - Nhánh A", "Khối 11 - Nhánh B", "Khối 12", "Chung kết Toàn trường"];
       const grouped = {};
       evMatches.forEach(m => {
         const b = m.nhanh || "Khác";
@@ -1852,7 +1893,6 @@
 
           const venueLine = m.sanGio ? `<span>📍 ${m.sanGio}</span>` : "";
 
-          // Nếu là Quản trị (BTC): hiển thị trực tiếp các ô phân công Trọng tài, Sân/Giờ, Tỉ số & Chọn đội thắng
           let adminControlsHtml = "";
           if (isAdminUser) {
             const canPick1 = m.doi1 && !m.doi1.startsWith("(") && !m.doi1.startsWith("Thắng ");
@@ -1898,6 +1938,11 @@
       }).join("");
     }
 
+    function parseSheetNum(val) {
+      if (val === null || val === undefined || val === "") return NaN;
+      return Number(String(val).trim().replace(",", "."));
+    }
+
     function renderStandingTable() {
       const tbody = document.getElementById("standingTableBody");
       if (!tbody) return;
@@ -1907,12 +1952,13 @@
         .filter(c => fKhoi === "ALL" || c.khoi === fKhoi)
         .map(c => {
           const st = CLASS_STATUS_MAP[c.lop] || {};
-          const nhat = Number(st.giaiNhat || 0);
-          const nhi = Number(st.giaiNhi || 0);
-          const ba = Number(st.giaiBa || 0);
-          const tru = Number(st.diemTru || 0);
+          const nhat = parseSheetNum(st.giaiNhat) || 0;
+          const nhi = parseSheetNum(st.giaiNhi) || 0;
+          const ba = parseSheetNum(st.giaiBa) || 0;
+          const tru = parseSheetNum(st.diemTru) || 0;
           const nopOk = (st.trangThaiNop === "Đúng hạn" || st.trangThaiNop === "BTC cập nhật") ? 0.2 : 0;
-          const diem = st.tongDiem ? Number(st.tongDiem) : (nopOk + nhat * 3.0 + nhi * 2.2 + ba * 2.0 - tru);
+          const rawTotal = parseSheetNum(st.tongDiem);
+          const diem = !isNaN(rawTotal) ? rawTotal : (nopOk + nhat * 3.0 + nhi * 2.2 + ba * 2.0 - tru);
           return {
             lop: c.lop,
             khoi: c.khoi,
